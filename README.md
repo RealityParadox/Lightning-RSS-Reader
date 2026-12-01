@@ -101,7 +101,7 @@ Notifications are not available with this option.
 1. Copy `deploy.env.example` to `deploy.env` and set `HOST` (SSH target, key login) and `BASE` (folder on the host).
 2. Create `.env` locally (it is copied too), then run `./deploy.sh`.
 
-The version badge in the top bar (`vNN`) shows which build a device has loaded.
+The version badge in the top bar shows which build a device has loaded: `vNN` (build number) for local builds, `vX.Y.Z` or `vX.Y.Z+NN` (release, plus the build number after it) for the published images.
 
 ## Notes and limitations
 
