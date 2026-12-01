@@ -17,7 +17,7 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 - `.github/workflows/docker.yml`: (only when files that go into the image change, keep its `paths` list in sync with the `Dockerfile`) builds the image for amd64 and arm64 (with the `VERSION` build arg, see the version badge) and pushes it to `ghcr.io/<owner>/lightning-rss-reader` (`latest` on every push to main, `X.Y.Z` / `X.Y` / `X` on `vX.Y.Z` tags).
 - `unraid/lightning-rss-reader.xml`: Unraid Docker template for that image (port 3000 -> 8095, `FRESHRSS_URL`, `NOTIFICATIONS`, `VAPID_SUBJECT`, `/data`, `--user 99:100`). Keep it generic: no personal values.
 - `deploy.sh`: rsyncs the build context, `docker-compose.yml` and `.env` over SSH, then runs `docker compose up -d --build`. Configured by `deploy.env` (git-ignored, see `deploy.env.example`).
-- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v97). **Bump it on every change**: it is how to check which build a device loaded. Keep that exact markup: the `Dockerfile` rewrites it when the GitHub workflow passes `VERSION` (from `git describe`): `vX.Y.Z` on a release tag, `vX.Y.Z+NN` on later builds (`title="Build NN"`). Local builds (staging, `deploy.sh`) pass nothing and keep `vNN`.
+- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v98). **Bump it on every change**: it is how to check which build a device loaded. Keep that exact markup: the `Dockerfile` rewrites it when the GitHub workflow passes `VERSION` (from `git describe`): `vX.Y.Z` on a release tag, `vX.Y.Z+NN` on later builds (`title="Build NN"`). Local builds (staging, `deploy.sh`) pass nothing and keep `vNN`.
 
 ## Deployment
 - The app must be served from the same origin as FreshRSS's `/api/greader.php` (it builds API URLs from `location.origin`). Either use the Docker container, which proxies `/api/`, or drop the files in FreshRSS's `p/` folder (no notifications then).
@@ -67,6 +67,7 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 
 ## Architecture notes
 - Routing is hash-based: `#a/<index>` (article, index into `items`), `#options`. `route()` renders everything; on mobile `#art` is a full-screen overlay, in wide mode it is the right pane.
+- History: an article (phones) or the options are opened with `sub(hash,depth)` (`pushState({d})`: depth 1, or 2 for `#options/<cat>`); in-place changes (next/previous article, wide-mode category) keep `history.state`. Going back to the list from code (refresh, filter) uses `toList()`: clear the hash with `replaceState`, then `history.go(-d)`. Never replace a pushed entry with the list: that left two list entries, and Back from the list landed on the list again instead of leaving the app.
 - `rawItems` = last fetched list; `items` = displayed (after filter). Card `data-i` is the index into `items`.
 - The scrolling element differs by mode: `SC()` returns `#left` in wide mode, else `document.scrollingElement`. Use `vh()`, `toTop()`, `atBottom()`, `scrolledTop()` instead of `window.scrollY` / `innerHeight`.
 - On mobile `#left` has `display:contents`, so the page layout is a flex column on `body`.
