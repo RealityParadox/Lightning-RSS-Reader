@@ -30,7 +30,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 
 **Options**, grouped in categories:
 - *Interface*: list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size) and excerpts in the list shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (including where the space between left and right buttons goes).
-- *Behaviour*: mark as read while scrolling; what to do when returning to the app (refresh, only check for read and new articles, or nothing).
+- *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).
 - *Gestures*: vibrations on or off, and the action of each gesture.
 - *Notifications*: push notifications for new unread articles, checked by the server every 5 minutes to 3 hours, even when the app is closed (Docker container only).
 - *Account*: the signed-in user and server, and sign out.
