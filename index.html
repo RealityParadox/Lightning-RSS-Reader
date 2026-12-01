@@ -62,6 +62,7 @@ body{display:flex;flex-direction:column;min-height:100%}
 #sync svg{display:block;width:28px;height:28px}
 #sync .pl{font-size:22px;font-weight:700;opacity:.7;line-height:1}
 #sp{order:3;flex:none;width:100%;height:0;margin-top:-14px}
+#more{margin:0;padding:24px 20px;text-align:center;color:var(--dim);font-size:calc(14px*var(--ifs,1))}
 #end p{order:1;margin:0;color:var(--dim);font-size:calc(14px*var(--ifs,1));text-align:center}
 #bar.full,#tbar.full{height:10px}
 #tbar{position:fixed;left:0;top:0;height:5px;transition:height .12s;width:0;background:var(--acc);z-index:20}
@@ -227,8 +228,9 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v94</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v95</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <main id="list" hidden></main>
+<p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
   <div id="sp"></div>
   <button id="sync" aria-label="Mark as read, sync and refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg><span class="pl">+</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg><span class="pl">+</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
@@ -301,7 +303,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 <script>
 const $=s=>document.querySelector(s),ls=localStorage;
 const R=location.origin+'/api/greader.php/reader/api/0/',READ='user/-/state/com.google/read';
-let knownMax=0n,reorder=false,auth=ls.auth||'',tok='',items=[],timer,busy=false,lastSync=0,view='unread',unreadN=0;
+let knownMax=0n,reorder=false,cont='',gen=0,moreBusy=false,auth=ls.auth||'',tok='',items=[],timer,busy=false,lastSync=0,view='unread',unreadN=0;
 /* configurable gestures (Options > Gestures): actions available for list gestures and for article gestures */
 const GACT={
   card:{none:'Nothing',star:'Star / unstar',labels:'Labels',open:'Open in browser',share:'Share'},
@@ -338,7 +340,7 @@ async function api(url,o={}){
   if(!r.ok)throw Error(r.status);
   return r;
 }
-function showLogin(){auth='';delete ls.auth;setBadge(0);$('#login').style.display='flex';HTML.classList.remove('ready');['#hd','#list','#end'].forEach(s=>$(s).hidden=true)}
+function showLogin(){auth='';cont='';$('#more').hidden=true;delete ls.auth;setBadge(0);$('#login').style.display='flex';HTML.classList.remove('ready');['#hd','#list','#end'].forEach(s=>$(s).hidden=true)}
 $('#login').onsubmit=async e=>{
   e.preventDefault();
   try{
@@ -408,11 +410,14 @@ document.addEventListener('visibilitychange',checkActive);
 addEventListener('focus',checkActive,true);
 addEventListener('blur',()=>setTimeout(checkActive),true);   /* hasFocus() may still be true during blur */
 
-let io;
+let io,moreIO;
 /* toolbar icon size option: [toolbar height, icon scale] */
 const BAR={s:[42,.85],m:[48,1],l:[56,1.2]};
 function makeIO(){
   if(io)io.disconnect();
+  if(moreIO)moreIO.disconnect();
+  moreIO=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)loadMore()},{root:wide()?$('#left'):null,rootMargin:'0px 0px 200% 0px'});
+  if(cont)moreIO.observe($('#more'));
   io=new IntersectionObserver(es=>es.forEach(e=>{
     if(view=='unread'&&opts.markScroll&&!e.isIntersecting&&e.boundingClientRect.top<0)markRead(e.target.dataset.id,e.target);
   }),{root:wide()?$('#left'):null,rootMargin:opts.listBar=='bottom'?'0px':'-'+(BAR[opts.iconSize]||BAR.m)[0]+'px 0px 0px 0px'});
@@ -449,21 +454,23 @@ function thumb(it){
   const e=(it.enclosure||[]).find(x=>/^image/.test(x.type||''));
   return e&&e.href?abs(e.href):'';
 }
+/* one list card (i = index in items) */
+function card(it,i){
+  const a=document.createElement('article');a.dataset.id=it.id;a.dataset.i=i;
+  const b=document.createElement('b');b.textContent=it.title||'(untitled)';
+  const s=document.createElement('small');
+  s.textContent=(it.origin&&it.origin.title||'')+' · '+new Date(it.published*1000).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'});
+  const tx=document.createElement('div');tx.className='t';const xt=excerpt(it),ex=document.createElement('div');ex.className='ex';ex.textContent=xt;
+  if(xt)tx.append(b,ex,s);else tx.append(b,s);
+  a.append(tx);if(has(it,STAR))a.classList.add('starred');
+  const u=thumb(it);
+  if(u){const im=new Image();im.className='th';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.alt='';im.onerror=()=>im.remove();im.src=u;a.prepend(im)}
+  return a;
+}
 function render(){
   const l=$('#list');l.textContent='';io.disconnect();
   if(!items.length&&(view!='unread'||filtOn())){const p=document.createElement('p');p.className='empty';p.textContent=filtOn()?'No results.':'No articles.';l.append(p)}
-  items.forEach((it,i)=>{
-    const a=document.createElement('article');a.dataset.id=it.id;a.dataset.i=i;
-    const b=document.createElement('b');b.textContent=it.title||'(untitled)';
-    const s=document.createElement('small');
-    s.textContent=(it.origin&&it.origin.title||'')+' · '+new Date(it.published*1000).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'});
-    const tx=document.createElement('div');tx.className='t';const xt=excerpt(it),ex=document.createElement('div');ex.className='ex';ex.textContent=xt;
-    if(xt)tx.append(b,ex,s);else tx.append(b,s);
-    a.append(tx);if(has(it,STAR))a.classList.add('starred');
-    const u=thumb(it);
-    if(u){const im=new Image();im.className='th';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.alt='';im.onerror=()=>im.remove();im.src=u;a.prepend(im)}
-    l.append(a);io.observe(a);
-  });
+  items.forEach((it,i)=>{const a=card(it,i);l.append(a);io.observe(a)});
   updateCount();
 }
 $('#list').onclick=e=>{if(swiped)return;const a=e.target.closest('article');if(a){const h='#a/'+a.dataset.i;if(wide()){history.replaceState(null,'',h);route()}else location.hash=h}};
@@ -594,7 +601,7 @@ async function softSync(){
     const fresh=knownMax?refs.filter(n=>n>knownMax).length:0;
     if(fresh)toast(fresh+' new article'+(fresh>1?'s':'')+' · Tap to refresh',()=>refresh(false),8000);
   }catch(e){}
-  busy=false;HTML.classList.remove('loading');
+  busy=false;HTML.classList.remove('loading');showMore();
 }
 
 /* the three views: unread (default), read, starred */
@@ -618,19 +625,46 @@ const snapSeen=()=>{if(seenStale&&!busy){seenIds=new Set(rawItems.map(i=>i.id));
 addEventListener('pointerdown',snapSeen,{capture:true,passive:true});
 addEventListener('keydown',snapSeen,{capture:true});
 /* auto = refresh triggered on app start or when coming back to the app: confirm it with a toast when nothing is new */
+/* articles of one fetched page for view v (minus pending read marks; the read view keeps read articles only) */
+const pageItems=(v,d)=>v=='unread'?d.items.filter(i=>!pending.has(i.id))
+  :v=='read'?d.items.filter(i=>(i.categories||[]).includes('user/-/state/com.google/read'))
+  :d.items;
+const viewUrl=v=>R+VIEWS[v][1]+(opts.order=='old'?'&r=o':'');
+/* lazy loading: while the server has more (continuation), "Loading more…" replaces the end-of-list button,
+   and reaching it (2 screens ahead) appends the next page */
+function showMore(){
+  $('#more').hidden=!cont;$('#end').hidden=!!cont||view!='unread';
+  if(cont&&moreIO){moreIO.unobserve($('#more'));moreIO.observe($('#more'))}   /* re-observing reports the current state */
+}
+async function loadMore(){
+  if(!cont||moreBusy||busy||!auth)return;
+  moreBusy=true;const g=gen,v=view;let ok=false;
+  try{
+    const d=await(await api(viewUrl(v)+'&c='+encodeURIComponent(cont))).json();
+    if(g===gen){   /* else a refresh started meanwhile: drop this page */
+      const known=new Set(rawItems.map(i=>i.id)),add=pageItems(v,d).filter(i=>!known.has(i.id));
+      cont=d.continuation||'';rawItems.push(...add);
+      const vis=add.filter(i=>matches(i)&&!(v=='unread'&&readSess.has(i.id))),l=$('#list'),start=items.length;
+      if(vis.length){const e=l.querySelector('p.empty');if(e)e.remove()}
+      items.push(...vis);
+      vis.forEach((it,k)=>{const a=card(it,start+k);l.append(a);io.observe(a)});
+      updateCount();ok=true;
+    }
+  }catch(e){if(e.message!='auth')toast('Loading failed')}
+  moreBusy=false;
+  if(ok&&g===gen){showMore();fitSpacer()}
+}
 async function refresh(mark=true,auto=false){
   if(busy||!auth)return;
-  if(toastAct)hideToast();   /* e.g. the "new articles" toast: this refresh answers it */busy=true;lastSync=Date.now();HTML.classList.add('loading');
+  if(toastAct)hideToast();   /* e.g. the "new articles" toast: this refresh answers it */gen++;busy=true;lastSync=Date.now();HTML.classList.add('loading');
   const v=view;
   if(mark&&v=='unread')markSeen();
   $('#sync').disabled=true;
   try{
     await flush();
     /* r=o: oldest first, asked from the server so the oldest articles are the ones loaded when there are more than n */
-    const d=await(await api(R+VIEWS[v][1]+(opts.order=='old'?'&r=o':''))).json();
-    rawItems=v=='unread'?d.items.filter(i=>!pending.has(i.id))
-      :v=='read'?d.items.filter(i=>(i.categories||[]).includes('user/-/state/com.google/read')).slice(0,100)
-      :d.items;
+    const d=await(await api(viewUrl(v))).json();
+    rawItems=pageItems(v,d);cont=d.continuation||'';
     readSess.clear();
     knownMax=rawItems.reduce((m,i)=>{const n=idNum(i.id);return n>m?n:m},0n);
     /* oldest first: the newest unread articles may not be loaded, ask for the newest id so softSync only reports articles that arrived since */
@@ -639,8 +673,7 @@ async function refresh(mark=true,auto=false){
     history.replaceState(null,'',location.pathname);
     $('#art').classList.remove('on');lastId=null;labels=null;route();
     ['#hd','#list','#end'].forEach(s=>$(s).hidden=false);HTML.classList.add('ready');
-    $('#end').hidden=v!='unread';
-    render();fitSpacer();toTop();
+    render();showMore();fitSpacer();toTop();
     if(auto&&v=='unread'&&!rawItems.some(i=>!seenIds.has(i.id)))toast('No new articles');
     seenStale=true;
   }catch(e){if(e.message!='auth')toast('Sync failed')}
@@ -654,7 +687,7 @@ $('#hd').addEventListener('click',e=>{if(!e.target.closest('#top,.vb,#srch,#gear
 const atBottom=()=>{const e=SC();return e.scrollTop+e.clientHeight>=e.scrollHeight-2};
 let y0=null;
 addEventListener('touchstart',e=>{
-  y0=auth&&!location.hash&&opts.gListUp!='none'&&e.touches.length==1&&atBottom()&&!zoomed()&&!e.target.closest(NOPULL)?e.touches[0].clientY:null;
+  y0=auth&&!location.hash&&opts.gListUp!='none'&&!cont&&e.touches.length==1&&atBottom()&&!zoomed()&&!e.target.closest(NOPULL)?e.touches[0].clientY:null;
 },{passive:true});
 addEventListener('touchmove',e=>{if(y0!=null)pull(y0-e.touches[0].clientY)},{passive:true});
 addEventListener('touchend',e=>{
@@ -782,7 +815,7 @@ function applyFilter(){
   history.replaceState(null,'',location.pathname);route();
   items=rawItems.filter(i=>matches(i)&&!(view=='unread'&&readSess.has(i.id)));
   $('#srch').classList.toggle('on',filtOn());
-  render();fitSpacer();toTop();
+  render();showMore();fitSpacer();toTop();
 }
 async function loadAllTags(){
   if(ftags)return;

@@ -17,7 +17,7 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 - `.github/workflows/docker.yml`: (only when files that go into the image change, keep its `paths` list in sync with the `Dockerfile`) builds the image for amd64 and arm64 and pushes it to `ghcr.io/<owner>/lightning-rss-reader` (`latest` on every push to main, `X.Y.Z` / `X.Y` / `X` on `vX.Y.Z` tags).
 - `unraid/lightning-rss-reader.xml`: Unraid Docker template for that image (port 3000 -> 8095, `FRESHRSS_URL`, `NOTIFICATIONS`, `VAPID_SUBJECT`, `/data`, `--user 99:100`). Keep it generic: no personal values.
 - `deploy.sh`: rsyncs the build context, `docker-compose.yml` and `.env` over SSH, then runs `docker compose up -d --build`. Configured by `deploy.env` (git-ignored, see `deploy.env.example`).
-- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v94). **Bump it on every change**: it is how to check which build a device loaded.
+- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v95). **Bump it on every change**: it is how to check which build a device loaded.
 
 ## Deployment
 - The app must be served from the same origin as FreshRSS's `/api/greader.php` (it builds API URLs from `location.origin`). Either use the Docker container, which proxies `/api/`, or drop the files in FreshRSS's `p/` folder (no notifications then).
@@ -27,7 +27,7 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 - Login: `POST /api/greader.php/accounts/ClientLogin` (Email, Passwd) -> `Auth=...`; header `Authorization: GoogleLogin auth=<Auth>`.
 - Write token: `GET token`; writes use `POST edit-tag` with `T`, `a`/`r` (`user/-/state/com.google/read`, `.../starred`, `user/-/label/NAME`) and repeated `i`.
 - Unread: `stream/contents/reading-list?output=json&n=200&xt=user/-/state/com.google/read`.
-- Read view: `reading-list?...&n=300&xt=user/-/state/com.google/unread`, then filter client-side on `categories` containing `.../read`. A direct `stream/contents/user/-/state/com.google/read` returned 400 on the instance this was developed against.
+- Read view: `reading-list?...&n=300&xt=user/-/state/com.google/unread`, then filter client-side on `categories` containing `.../read` (`pageItems()`). Every view pages with `c=<continuation>`; `r=o` = oldest first. A direct `stream/contents/user/-/state/com.google/read` returned 400 on the instance this was developed against.
 - Starred: `stream/contents/user/-/state/com.google/starred`.
 - Labels/categories: `tag/list`: `type:'tag'` = labels, `type:'folder'` = categories. Item `categories` contains both as `user/-/label/NAME`.
 - Soft sync (see below): `stream/items/ids` with `xt=read`, `n=1000`. `idNum()` converts both id forms to BigInt. This was written without access to the live instance, so verify it works if articles read elsewhere are not greyed out.
@@ -39,7 +39,8 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 - Mark as read on scroll: `IntersectionObserver` (rootMargin `-48px` top). Only in the unread view, and only if the option is on. Opening an article marks it read.
 - Read marks are queued in `pending` (persisted in `localStorage`) and flushed every 3 s, when the page is hidden, and before refreshes.
 - Unread count = cards without `.read` in the DOM (not derived from `pending`; that caused a bug).
-- End of list: an empty spacer of about one screen, then a button that is `position:sticky` (appears under the last article, then pins to the bottom of the screen). Tap or pull-up there = mark seen + sync + refresh (`refresh(true)`).
+- Lazy loading: `refresh()` keeps the page's `continuation` in `cont`; while it is set, `#more` ("Loading more…") replaces `#end` and the pull-up at the bottom is disabled. `moreIO` (created in `makeIO()`, rootMargin 200% below) calls `loadMore()`, which fetches `viewUrl(v)&c=cont`, appends cards (`card()`, indices continue in `items`) and re-observes `#more` through `showMore()` (re-observing reports the current state, so a page fully hidden by the filter loads the next one). `gen` is bumped by each refresh so a page arriving afterwards is dropped. `loadMore()` waits while `busy`, so `softSync()` calls `showMore()` when done.
+- End of list (when everything is loaded): an empty spacer of about one screen, then a button that is `position:sticky` (appears under the last article, then pins to the bottom of the screen). Tap or pull-up there = mark seen + sync + refresh (`refresh(true)`).
 - Top-bar refresh icon = `refresh(false)`: sync and reload without marking the visible list as read.
 - On app start and on returning to the app (`refresh(false,true)`, "auto") (never `mark=true`: that marked every card on screen as read when coming back to a list at the top): a "No new articles" toast confirms the refresh when every fetched unread item was already in `seenIds`, the list as the user last had it on screen (snapshot on the first `pointerdown`/`keydown` after each refresh; on a cold start it is empty, so the toast only shows when there are no unread items). Comparing with the previous fetch was wrong: a refresh can run while the user is not looking.
 - "In the app" = `!document.hidden && document.hasFocus()` (`checkActive()`, re-read on `visibilitychange` and on window focus/blur in the capture phase, since Chromium and Firefox use different targets): entering runs `back()`, leaving `away()`. On Linux, browsers have no occlusion detection, so a window left behind others stays "visible" and only focus tells it came back.

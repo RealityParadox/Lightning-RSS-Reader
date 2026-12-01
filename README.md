@@ -10,6 +10,7 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 **Reading**
 - Three views: unread (with a count badge), read and starred.
 - Article cards with thumbnail, title, excerpt, source and date; full article view with the original link.
+- More articles load automatically as you reach the end of the list.
 - Optional *mark as read while scrolling*, plus a button at the end of the list to mark everything seen and refresh.
 - Read marks are queued and synced in the background. When you come back to the app, it refreshes if you were at the top of the list ("No new articles" confirms it when nothing changed); otherwise it greys out articles read on another device and offers a tappable "N new articles" toast instead of reshuffling the list.
 - Search and filter: text search on loaded articles (accent and case insensitive), plus categories, individual feeds and labels.
