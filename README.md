@@ -22,6 +22,7 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 | Gesture | Default action | Other actions |
 |---|---|---|
 | Swipe a card right / left in the list | Star / Labels | Open in browser, Share |
+| Long press a card in the list | Toggle read / unread | (not configurable) |
 | Pull up at the end of the list | Mark all as read and refresh | Refresh |
 | Pull down at the top of the list | Refresh | Mark all as read and refresh |
 | Swipe left / right on an article | Next / Previous article | Close, Star, Labels, Open, Share |
