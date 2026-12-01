@@ -13,7 +13,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     try { await (d.unread ? self.navigator.setAppBadge(d.unread) : self.navigator.clearAppBadge()); } catch {}
   }
   await self.registration.showNotification(d.title || 'New articles', {
-    body: d.body || '', tag: 'unread', renotify: true, icon: 'app-192.png', data: { url: './' },
+    body: d.body || '', tag: 'unread', renotify: true, icon: 'icon-192.png', data: { url: './' },
   });
 })()));
 

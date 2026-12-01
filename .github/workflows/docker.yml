@@ -15,7 +15,7 @@ on:
       - index.html
       - sw.js
       - app.webmanifest
-      - app-*.png
+      - icon-*.png
       - .github/workflows/docker.yml
   workflow_dispatch:
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f1419"/>
+  <!-- RSS waves centred on the bolt (which replaces the RSS dot); the whole glyph fits a circle of radius 143 (28%) -->
+  <g transform="translate(256 256) scale(.86) translate(-62 62)">
+    <g fill="none" stroke="#4cc9d8" stroke-width="36" stroke-linecap="round">
+      <path d="M0 -112 A112 112 0 0 1 112 0"/>
+      <path d="M0 -190 A190 190 0 0 1 190 0"/>
+    </g>
+    <path d="M15.4 -66 L-34.1 11 H-3.3 L-17.6 66 L34.1 -15.4 H2.2 Z" fill="#ffc94d" stroke="#ffc94d" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

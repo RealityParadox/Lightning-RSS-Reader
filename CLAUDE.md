@@ -11,13 +11,13 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 
 ## Files
 - `index.html`: all HTML, CSS and JS.
-- `app.webmanifest`, `app-192.png`, `app-512.png`: the PWA manifest and icons actually in use (see "Gotchas").
+- `app.webmanifest`, `icon-192.png`, `icon-512.png`: the PWA manifest and icons actually in use (see "Gotchas"). The icons are rendered from `icon.svg` (source only, not in the image): `rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png` (and 192). The glyph (RSS waves with a lightning bolt in place of the dot) stays inside the 28% circle, so the same files serve as `maskable`.
 - `sw.js`: service worker, push notifications only (no fetch handler, no offline cache).
 - `server/server.js` + `Dockerfile` + `docker-compose.yml`: single Node container, zero dependencies. It serves the app files (baked into the image under `/app/www`), proxies `/api/` to `FRESHRSS_URL` (so the app stays same-origin with no code change) and runs the push notifier under `/push/` (Web Push encryption and VAPID via `node:crypto`; keys and subscriptions in `/data`). `/healthz` for the healthcheck. `.dockerignore` is a whitelist: add new app files there, in the `Dockerfile` and in `deploy.sh`.
 - `.github/workflows/docker.yml`: (only when files that go into the image change, keep its `paths` list in sync with the `Dockerfile`) builds the image for amd64 and arm64 (with the `VERSION` build arg, see the version badge) and pushes it to `ghcr.io/<owner>/lightning-rss-reader` (`latest` on every push to main, `X.Y.Z` / `X.Y` / `X` on `vX.Y.Z` tags).
 - `unraid/lightning-rss-reader.xml`: Unraid Docker template for that image (port 3000 -> 8095, `FRESHRSS_URL`, `NOTIFICATIONS`, `VAPID_SUBJECT`, `/data`, `--user 99:100`). Keep it generic: no personal values.
 - `deploy.sh`: rsyncs the build context, `docker-compose.yml` and `.env` over SSH, then runs `docker compose up -d --build`. Configured by `deploy.env` (git-ignored, see `deploy.env.example`).
-- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v99). **Bump it on every change**: it is how to check which build a device loaded. Keep that exact markup: the `Dockerfile` rewrites it when the GitHub workflow passes `VERSION` (from `git describe`): `vX.Y.Z` on a release tag, `vX.Y.Z+NN` on later builds (`title="Build NN"`). Local builds (staging, `deploy.sh`) pass nothing and keep `vNN`.
+- The version badge `<small id="ver">vNN</small>` sits in the top bar (currently v100). **Bump it on every change**: it is how to check which build a device loaded. Keep that exact markup: the `Dockerfile` rewrites it when the GitHub workflow passes `VERSION` (from `git describe`): `vX.Y.Z` on a release tag, `vX.Y.Z+NN` on later builds (`title="Build NN"`). Local builds (staging, `deploy.sh`) pass nothing and keep `vNN`.
 
 ## Deployment
 - The app must be served from the same origin as FreshRSS's `/api/greader.php` (it builds API URLs from `location.origin`). Either use the Docker container, which proxies `/api/`, or drop the files in FreshRSS's `p/` folder (no notifications then).
@@ -74,7 +74,7 @@ Personal setup details (server, domains, language preferences) live in `CLAUDE.l
 - On mobile `#left` has `display:contents`, so the page layout is a flex column on `body`.
 
 ## Gotchas learned the hard way
-- **Stale static files**: after replacing `manifest.webmanifest` and icons on the server, the old versions kept being served somewhere (NPM "Cache Assets" is off). Renaming the files (`app.webmanifest`, `app-*.png`) fixed it. Do the same for any new static asset. `index.html` updates are fine.
+- **Stale static files**: after replacing `manifest.webmanifest` and icons on the server, the old versions kept being served somewhere (NPM "Cache Assets" is off). Renaming the files (`app.webmanifest`, `app-*.png`, now `icon-*.png`) fixed it. Do the same for any new static asset, and rename the icons again whenever they change. `index.html` updates are fine.
 - **Android adaptive icons**: Samsung shows only about the central 66% of the icon. The glyph must stay inside a circle of radius about 28% of the canvas.
 - **CSS class collisions**: `.sw` and `.swl` are the swipe states on list cards; the options switch is `.tgl`. Article content contains `<header>`, so the top bar rule is scoped to `#hd`.
 - **`[hidden]{display:none!important}`** is needed because several IDs set `display:flex`.

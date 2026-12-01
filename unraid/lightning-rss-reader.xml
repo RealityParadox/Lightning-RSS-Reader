@@ -13,7 +13,7 @@
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/unraid/lightning-rss-reader.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/app-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/icon-512.png</Icon>
   <ExtraParams>--user 99:100</ExtraParams>
   <PostArgs/>
   <CPUset/>

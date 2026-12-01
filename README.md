@@ -89,7 +89,7 @@ Updates: *Check for updates*, then *Update*, in the Docker tab. Turn on *Autosta
 
 ### Option 2: inside FreshRSS
 
-Copy `index.html`, `sw.js`, `app.webmanifest`, `app-192.png` and `app-512.png` into a folder under FreshRSS's public `p/` directory, for example `p/reader/`, and open `https://your-freshrss/reader/`.
+Copy `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png` and `icon-512.png` into a folder under FreshRSS's public `p/` directory, for example `p/reader/`, and open `https://your-freshrss/reader/`.
 
 With the LinuxServer.io FreshRSS image, you can bind-mount a folder to `/app/www/p/reader`.
 

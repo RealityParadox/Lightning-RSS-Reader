@@ -12,7 +12,7 @@ HOST="${_HOST:-$HOST}" BASE="${_BASE:-$BASE}"
 [ -f .env ] || { echo "Missing .env (see .env.example)" >&2; exit 1; }
 
 # Build context and compose files (keep in sync with the Dockerfile and .dockerignore)
-FILES="Dockerfile .dockerignore docker-compose.yml .env server/server.js index.html sw.js app.webmanifest app-192.png app-512.png"
+FILES="Dockerfile .dockerignore docker-compose.yml .env server/server.js index.html sw.js app.webmanifest icon-192.png icon-512.png"
 
 grep -o '<small id="ver">v[0-9]*' index.html | sed 's/.*>/Version: /'
 
