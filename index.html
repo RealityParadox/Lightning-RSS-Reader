@@ -134,6 +134,7 @@ html.tbt.notb #art .in{padding-top:calc(18px + env(safe-area-inset-top,0px))}
 #dpn>b{font-size:calc(18px*var(--ifs,1));overflow-wrap:anywhere}
 #dpn>a,#dpn>small{color:var(--dim);font-size:calc(13px*var(--ifs,1));overflow-wrap:anywhere}
 #dpn label{display:flex;flex-direction:column;gap:4px;color:var(--dim);font-size:calc(13px*var(--ifs,1))}
+#dpn label.opt{flex-direction:row;gap:16px;color:var(--ink);font-size:inherit;padding:6px 0;border:0}
 #dpn hr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
 @media (min-width:900px){#dsheet .pn{max-width:520px;width:100%;left:50%;right:auto;transform:translateX(-50%)}}
 #o-out{flex:none;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:none;color:#d33;font-weight:700}
@@ -254,7 +255,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v104</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v105</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
@@ -518,7 +519,13 @@ function render(){
   items.forEach((it,i)=>{const a=card(it,i);l.append(a);io.observe(a)});
   updateCount();
 }
-$('#list').onclick=e=>{if(swiped)return;const a=e.target.closest('article');if(a){const h='#a/'+a.dataset.i;if(wide()){history.replaceState(null,'',h);route()}else sub(h,1)}};
+$('#list').onclick=e=>{
+  if(swiped)return;const a=e.target.closest('article');if(!a)return;
+  /* feed set to "open in the browser" (Options > Feeds, per device): open the original page and mark the article read */
+  const it=items[+a.dataset.i];
+  if(it&&itemUrl(it)&&opts.direct.includes(it.origin&&it.origin.streamId)){openItem(it);if(view=='unread')markRead(it.id,a);else markRead(it.id);return}
+  const h='#a/'+a.dataset.i;if(wide()){history.replaceState(null,'',h);route()}else sub(h,1);
+};
 
 /* star and labels */
 const STAR='user/-/state/com.google/starred',LBL='user/-/label/';
@@ -969,7 +976,7 @@ $('#fsheet .bk').onclick=closeFilter;
 $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();confirmFilter()}else if(e.key=='Escape')closeFilter()});
 
 /* options (stored in the browser) */
-let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',excerpts:true,uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
+let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],excerpts:true,uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
   gCardRight:'star',gCardLeft:'labels',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
 const saveOpts=()=>{ls.opts=JSON.stringify(opts)};
@@ -1202,6 +1209,7 @@ async function loadFeeds(){
       if(f.iconUrl){im.src=f.iconUrl;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.replaceWith(document.createElement('i'))}
       const t=document.createElement('span');t.textContent=f.title||f.url;
       r.append(im,t);
+      if(opts.direct.includes(f.id)){const o=document.createElement('small');o.textContent='↗';o.title='Opens in the browser';r.append(o)}
       if(f.unread){const u=document.createElement('small');u.textContent=f.unread;r.append(u)}
       r.onclick=()=>editFeed(f);
       box.append(r);
@@ -1250,6 +1258,13 @@ function editFeed(f){
   const a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent=f.url;
   const lt=document.createElement('label'),ti=document.createElement('input');ti.className='fld';ti.value=f.title||'';lt.append('Title',ti);
   const lc=document.createElement('label'),cs=document.createElement('select');cs.className='fld';fillCats(cs,f.cat);lc.append('Category',cs);
+  /* per-device setting, saved at once (FreshRSS has no such option) */
+  const ld=document.createElement('label');ld.className='opt';
+  const dt=document.createElement('span'),db=document.createElement('b'),ds=document.createElement('small');
+  db.textContent='Open articles in the browser';ds.textContent='Tapping an article of this feed opens the original page instead of the article view. This device only.';dt.append(db,ds);
+  const dc=document.createElement('input');dc.type='checkbox';dc.className='tgl';dc.checked=opts.direct.includes(f.id);
+  dc.onchange=()=>{opts.direct=dc.checked?[...new Set([...opts.direct,f.id])]:opts.direct.filter(x=>x!=f.id);saveOpts();loadFeeds()};
+  ld.append(dt,dc);
   const save=document.createElement('button');save.className='btn';save.textContent='Save';
   save.onclick=()=>feedOp(save,async()=>{
     const t=ti.value.trim(),c=cs.value!='+'&&cs.value!=f.cat?cs.value:'';
@@ -1265,7 +1280,7 @@ function editFeed(f){
   const un=document.createElement('button');un.className='btn danger';un.textContent='Unsubscribe';
   un.onclick=()=>{if(confirm('Unsubscribe from "'+(f.title||f.url)+'"? Its articles are deleted from FreshRSS.'))feedOp(un,async()=>{await wpost('subscription/edit',[['ac','unsubscribe'],['s',f.id]]);toast('Unsubscribed')})};
   const cl=document.createElement('button');cl.className='btn sec';cl.textContent='Close';cl.onclick=closeD;
-  p.append(h,a,lt,lc,save,document.createElement('hr'),row,un,cl);
+  p.append(h,a,lt,lc,save,document.createElement('hr'),ld,row,un,cl);
   $('#dsheet').classList.add('on');
 }
 const closeD=()=>$('#dsheet').classList.remove('on');
