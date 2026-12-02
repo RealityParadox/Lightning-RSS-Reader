@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/RealityParadox/Lightning-RSS-Reader/issues</Support>
+  <Support>https://forums.unraid.net/topic/201510-support-lightning-rss-reader/</Support>
   <Project>https://github.com/RealityParadox/Lightning-RSS-Reader</Project>
   <Overview>Fast, mobile-first reader for FreshRSS (Google Reader API), installable as an app (PWA) on Android and desktop. Configurable touch gestures, feeds manager, search and filters, push notifications for new articles, two-column layout and keyboard shortcuts on desktop. The container serves the app, forwards the FreshRSS API and sends the notifications. Put it behind an HTTPS reverse proxy: HTTPS is required to install the app and for notifications.</Overview>
   <Category>Productivity: Tools:</Category>
