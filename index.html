@@ -180,6 +180,9 @@ html.loading #top svg{animation:spin 1s linear infinite}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .opt b{display:block;font-size:calc(16px*var(--ifs,1))}
 .opt small{display:block;color:var(--dim);margin-top:2px;line-height:1.35}
+.okey{flex:none;min-width:64px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 calc(14px*var(--ifs,1)) ui-monospace,monospace}
+.okey.rec{border-color:var(--acc);color:var(--acc)}
+#okeys .opt{padding:10px 0}
 .opt select{flex:none;max-width:55%;font:inherit;font-size:calc(15px*var(--ifs,1));padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .tgl{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;margin:0;transition:background .15s}
 .tgl::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
@@ -259,7 +262,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v107</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v108</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
@@ -278,6 +281,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
       <a href="#options/interface" data-c="interface"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Interface<small>Toolbar positions</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/behaviour" data-c="behaviour"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg><span>Behaviour<small>Marking as read, refreshing</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/gestures" data-c="gestures"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span>Gestures<small>Pull and swipe actions</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      <a href="#options/keyboard" data-c="keyboard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg><span>Keyboard<small>Shortcuts for a physical keyboard</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/feeds" data-c="feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg><span>Feeds<small>Add, edit and remove feeds</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/notifications" data-c="notifications"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>Notifications<small>New article alerts</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/account" data-c="account"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span>Account<small>Server and sign out</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
@@ -308,6 +312,11 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
       <section data-c="gestures"><h2>Gestures</h2>
         <label class="opt"><span><b>Vibrations</b><small>A short vibration when a gesture reaches its threshold and when tapping the sync button.</small></span><input type="checkbox" class="tgl" id="o-vib"></label>
         <div id="ogest"></div></section>
+      <section data-c="keyboard"><h2>Keyboard</h2>
+        <label class="opt"><span><b>Keyboard shortcuts</b><small>Tap a key below to change it, then press the new key. Backspace removes it.</small></span><input type="checkbox" class="tgl" id="o-kb"></label>
+        <div id="okeys"></div>
+        <div class="frow"><button class="btn sec" id="okreset" type="button">Reset to defaults</button></div>
+      </section>
       <section data-c="feeds"><h2>Feeds</h2>
         <form id="fadd"><b>Add a feed</b>
           <input class="fld" id="faddu" type="url" placeholder="Feed or website address" autocomplete="off" required>
@@ -611,7 +620,7 @@ async function openSheet(it,top){
 $('#lab').onclick=()=>openSheet(cur,opts.artBar=='top');
 $('#close').onclick=$('#sheet .bk').onclick=()=>$('#sheet').classList.remove('on');
 
-let lastId=null,savedTop=0;
+let lastId=null,savedTop=0,kbLast=-1;   /* kbLast: index of the last article shown, for the keyboard shortcuts */
 function route(){
   const o=location.hash.startsWith('#options');
   $('#opts').classList.toggle('on',o);
@@ -620,7 +629,7 @@ function route(){
   if(reorder){reorder=false;refresh(false)}
   const m=location.hash.match(/^#a\/(\d+)$/),v=$('#art');
   if(!m||!items[m[1]]){if(v.classList.contains('on'))savedTop=v.scrollTop;v.classList.remove('on');$('#sheet').classList.remove('on');selectCard(null);if(wide()){v.firstElementChild.textContent='';lastId=null;cur=null}return}
-  const it=items[m[1]],c=v.firstElementChild;
+  const it=items[m[1]],c=v.firstElementChild;kbLast=+m[1];
   if(it.id===lastId){v.classList.add('on');v.scrollTop=savedTop;updateTb();selectCard(m[1]);return}
   lastId=it.id;cur=it;selectCard(m[1]);
   c.textContent='';
@@ -751,7 +760,7 @@ async function refresh(mark=true,auto=false){
     if(v=='unread'&&opts.order=='old')try{const r=(await(await api(R+'stream/items/ids?output=json&s=user/-/state/com.google/reading-list&xt='+READ+'&n=1')).json()).itemRefs||[];if(r[0]){const n=idNum(r[0].id);if(n>knownMax)knownMax=n}}catch{}
     items=rawItems.filter(matches);
     toList();
-    $('#art').classList.remove('on');lastId=null;labels=null;route();
+    $('#art').classList.remove('on');lastId=null;kbLast=-1;labels=null;route();
     ['#hd','#list','#end'].forEach(s=>$(s).hidden=false);HTML.classList.add('ready');
     render();showMore();fitSpacer();toTop();
     if(auto&&v=='unread'&&!rawItems.some(i=>!seenIds.has(i.id)))toast('No new articles');
@@ -993,7 +1002,7 @@ $('#fsheet .bk').onclick=closeFilter;
 $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();confirmFilter()}else if(e.key=='Escape')closeFilter()});
 
 /* options (stored in the browser) */
-let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
+let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
   gCardRight:'star',gCardLeft:'labels',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
 const saveOpts=()=>{ls.opts=JSON.stringify(opts)};
@@ -1103,6 +1112,83 @@ function applyGestures(){
   h.textContent=opts.gListUp=='refresh'?'Pull up from the bottom of the list to refresh without marking as read.':'Or pull up from the bottom of the list.';
 }
 applyGestures();
+/* keyboard shortcuts (Options > Keyboard): action -> [label, default key]; keys are KeyboardEvent.key values
+   (an uppercase letter means Shift+letter), never with Ctrl/Alt/Meta so browser shortcuts keep working */
+const KEYS={next:['Next article','j'],prev:['Previous article','k'],open:['Open in the browser',' '],read:['Mark as read / unread','m'],
+  star:['Star / unstar','s'],labels:['Labels','l'],share:['Share','S'],close:['Close the article','Escape'],refresh:['Refresh','r'],
+  markRefresh:['Mark all as read and refresh','A'],search:['Search and filter','/'],vUnread:['Unread view','1'],vRead:['Read view','2'],
+  vStarred:['Starred view','3'],options:['Options',',']};
+/* toolbar buttons whose tooltip shows their shortcut */
+const KBTN={star:'star',open:'open',share:'share',labels:'lab',close:'tbclose',refresh:'top',search:'srch',vUnread:'vu',vRead:'vr',vStarred:'vs',options:'gear'};
+const keyName=k=>!k?'—':k==' '?'Space':k=='Escape'?'Esc':/^[A-Z]$/.test(k)?'Shift+'+k:{ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[k]||(k.length==1?k.toUpperCase():k);
+/* saved map + defaults for actions added later (unless their key is taken) */
+for(const [a,[,d]] of Object.entries(KEYS))if(!(a in opts.keys))opts.keys[a]=Object.values(opts.keys).includes(d)?'':d;
+let kbRec=null;   /* action whose key is being recorded */
+function applyKeys(){
+  $('#o-kb').checked=opts.kb;
+  for(const [a,id] of Object.entries(KBTN)){const b=$('#'+id),k=opts.kb&&opts.keys[a];b.title=(b.getAttribute('aria-label')||'')+(k?' ('+keyName(k)+')':'')}
+  const box=$('#okeys');box.textContent='';box.hidden=!opts.kb;
+  for(const [a,[label]] of Object.entries(KEYS)){
+    const row=document.createElement('div'),b=document.createElement('b'),k=document.createElement('button');
+    row.className='opt';b.textContent=label;k.type='button';k.className='okey'+(kbRec==a?' rec':'');
+    k.textContent=kbRec==a?'Press a key…':keyName(opts.keys[a]);
+    k.onclick=()=>{kbRec=kbRec==a?null:a;applyKeys();if(kbRec)box.querySelector('.rec').focus()};
+    k.onblur=()=>setTimeout(()=>{if(kbRec==a&&document.activeElement!==box.querySelector('.rec')){kbRec=null;applyKeys()}});
+    row.append(b,k);box.append(row);
+  }
+}
+$('#o-kb').onchange=e=>{opts.kb=e.target.checked;kbRec=null;saveOpts();applyKeys()};
+$('#okreset').onclick=()=>{opts.keys={};for(const a in KEYS)opts.keys[a]=KEYS[a][1];kbRec=null;saveOpts();applyKeys();toast('Shortcuts reset')};
+applyKeys();
+/* recording a key: runs before the other key handlers (capture), so Esc can be assigned without closing the options */
+addEventListener('keydown',e=>{
+  if(!kbRec)return;
+  if(!location.hash.startsWith('#options')){kbRec=null;applyKeys();return}   /* left the options while recording */
+  if(['Shift','Control','Alt','Meta','AltGraph','CapsLock','Tab'].includes(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.ctrlKey||e.altKey||e.metaKey){toast('Use a key without Ctrl, Alt or Meta');return}
+  const a=kbRec,k=e.key=='Backspace'||e.key=='Delete'?'':e.key;
+  const o=k&&Object.keys(opts.keys).find(x=>x!=a&&opts.keys[x]==k);
+  if(o){opts.keys[o]='';toast('Removed from "'+KEYS[o][0]+'"')}
+  opts.keys[a]=k;kbRec=null;saveOpts();applyKeys();
+},true);
+/* index of a card on screen in the list, or -1 */
+function kbVisible(first){
+  const top=(wide()?$('#left').getBoundingClientRect().top:0)+(opts.listBar=='bottom'?0:$('#hd').offsetHeight),bot=seenLimit();
+  const cards=[...document.querySelectorAll('#list article')];
+  if(first){const a=cards.find(c=>{const r=c.getBoundingClientRect();return r.bottom>top+1&&r.top<bot});return a?+a.dataset.i:-1}
+  const a=document.querySelector('#list article[data-i="'+kbLast+'"]');if(!a)return -1;
+  const r=a.getBoundingClientRect();return r.bottom>top&&r.top<bot?kbLast:-1;
+}
+const artShown=()=>!!cur&&$('#art').classList.contains('on');
+/* next / previous: from the open article, else from the last one shown if it is still on screen, else the first card on screen */
+function kbStep(dir){
+  if(artShown())return step(dir);
+  const b=kbVisible(false),i=b<0?kbVisible(true):b+dir;
+  if(i<0||i>=items.length)return;
+  const a=document.querySelector('#list article[data-i="'+i+'"]');if(!a)return;
+  a.scrollIntoView({block:'nearest'});a.click();
+}
+addEventListener('keydown',e=>{
+  if(!opts.kb||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!HTML.classList.contains('ready'))return;
+  const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+  if(location.hash.startsWith('#options')||$('#dsheet').classList.contains('on'))return;   /* the options have their own Esc */
+  if(e.key=='Escape'&&($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on'))){$('#sheet').classList.remove('on');closeFilter();return}
+  if($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on'))return;
+  const a=Object.keys(KEYS).find(x=>opts.keys[x]&&opts.keys[x]==e.key);if(!a)return;
+  if(e.repeat&&a!='next'&&a!='prev')return;
+  const art=artShown(),phoneArt=art&&!wide();
+  /* actions on an article only work while one is open (Space keeps scrolling the list otherwise) */
+  if(['open','read','star','labels','share','close'].includes(a)&&!art)return;
+  e.preventDefault();
+  if(a=='next'||a=='prev')kbStep(a=='next'?1:-1);
+  else if(a=='read'){const c=document.querySelector('#list article[data-id="'+cur.id+'"]');if(c)toggleRead(c)}
+  else if(['open','star','labels','share','close'].includes(a))artAction(a);
+  else if(a=='refresh'||a=='markRefresh')listAction(a);
+  else if(a=='search'){if(phoneArt)closeArticle();$('#srch').click()}
+  else if(a=='options')$('#gear').click();
+  else setView({vUnread:'unread',vRead:'read',vStarred:'starred'}[a]);
+});
 function listAction(a){if(a=='refresh')refresh(false);else if(a=='markRefresh')refresh(true)}
 function artAction(a){
   if(a=='close')return closeArticle();
@@ -1175,7 +1261,7 @@ barEditor('lb',LBB,$('#hd'),$('#olb'),['options']);
 $('#tbclose').onclick=()=>closeArticle();
 $('#gear').onclick=()=>{if(!location.hash.startsWith('#options'))sub('#options',1)};
 /* options categories: #options = category list on phones (first category on wide screens), #options/<cat> = one category */
-const OCATS={interface:'Interface',behaviour:'Behaviour',gestures:'Gestures',feeds:'Feeds',notifications:'Notifications',account:'Account'};
+const OCATS={interface:'Interface',behaviour:'Behaviour',gestures:'Gestures',keyboard:'Keyboard',feeds:'Feeds',notifications:'Notifications',account:'Account'};
 function routeOpts(){
   const m=location.hash.match(/^#options(?:\/(\w+))?$/),c=m&&OCATS[m[1]]?m[1]:'',w=wide(),shown=c||(w?'interface':'');
   $('#ocats').hidden=!w&&!!c;
