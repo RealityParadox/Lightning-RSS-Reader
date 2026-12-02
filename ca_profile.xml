@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Lightning RSS Reader is a fast, mobile-first reader for FreshRSS, installable as an app (PWA) on Android and desktop. The container serves the app, forwards the FreshRSS Google Reader API and sends push notifications for new articles. Bug reports and feature requests are welcome on GitHub.</Profile>
+  <Icon>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/unraid/lightning-rss-reader.png</Icon>
+  <WebPage>https://github.com/RealityParadox/Lightning-RSS-Reader</WebPage>
+  <Forum>https://github.com/RealityParadox/Lightning-RSS-Reader/issues</Forum>
+</CommunityApplications>

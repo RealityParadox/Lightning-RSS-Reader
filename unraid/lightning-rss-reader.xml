@@ -9,11 +9,11 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/RealityParadox/Lightning-RSS-Reader/issues</Support>
   <Project>https://github.com/RealityParadox/Lightning-RSS-Reader</Project>
-  <Overview>Fast, mobile-first reader for FreshRSS (Google Reader API), installable as a PWA. The container serves the app, proxies the FreshRSS API and sends push notifications for new articles. Put it behind an HTTPS reverse proxy: HTTPS is required to install the PWA and for notifications.</Overview>
+  <Overview>Fast, mobile-first reader for FreshRSS (Google Reader API), installable as an app (PWA) on Android and desktop. Configurable touch gestures, feeds manager, search and filters, push notifications for new articles, two-column layout and keyboard shortcuts on desktop. The container serves the app, forwards the FreshRSS API and sends the notifications. Put it behind an HTTPS reverse proxy: HTTPS is required to install the app and for notifications.</Overview>
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/unraid/lightning-rss-reader.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/icon-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/RealityParadox/Lightning-RSS-Reader/main/unraid/lightning-rss-reader.png</Icon>
   <ExtraParams>--user 99:100</ExtraParams>
   <PostArgs/>
   <CPUset/>
