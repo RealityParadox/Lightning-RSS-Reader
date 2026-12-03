@@ -30,6 +30,8 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 
 Gestures give visual feedback (the content follows the finger, progress bar) and a short vibration at the threshold.
 
+**Swipe and hold**: every gesture except the long press can have a second action. Keep your finger still past the threshold: after a moment (0.5 s by default, adjustable) a double vibration and a label confirm the second action, and releasing runs it. Set it in the "Then hold" row under each gesture (nothing by default).
+
 **Options**, grouped in categories:
 - *Interface*: list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
 - *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).

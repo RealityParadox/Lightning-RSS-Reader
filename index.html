@@ -53,6 +53,8 @@ html.noth #list article .th,html.noex #list article .ex{display:none}
 #list article.sw.full::before{opacity:1}
 #list article.swl{position:relative;box-shadow:100vw 0 0 0 #5b6b7a}
 #list article.swl::after{left:100%;margin-left:16px}
+#list article.sw.hold{box-shadow:-100vw 0 0 0 var(--hold)}
+#list article.swl.hold{box-shadow:100vw 0 0 0 var(--hold)}
 #list article.swl.full::after{opacity:1}
 #sheet .pn>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fsheet .pn>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -69,6 +71,14 @@ body{display:flex;flex-direction:column;min-height:100%}
 #more{margin:0;padding:24px 20px;text-align:center;color:var(--dim);font-size:calc(14px*var(--ifs,1))}
 #end p{order:1;margin:0;color:var(--dim);font-size:calc(14px*var(--ifs,1));text-align:center}
 #bar.full,#tbar.full{height:10px}
+/* swipe and hold: second action armed (bars, cards, label in the middle of the screen) */
+#bar.hold,#tbar.hold{height:14px;background:var(--hold)}
+:root{--hold:#e8890c}
+#gtip{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--hold);color:#fff;padding:10px 18px;border-radius:20px;font-weight:700;font-size:calc(15px*var(--ifs,1));z-index:65;pointer-events:none;display:none;box-shadow:0 4px 16px #0005}
+#gtip.on{display:block}
+.opt.pri{border-bottom:0;padding-bottom:4px}
+.opt.sub{padding-top:4px}
+.opt.sub b{font-weight:400;color:var(--dim);padding-left:14px}
 #tbar{position:fixed;left:0;top:0;height:5px;transition:height .12s;width:0;background:var(--acc);z-index:20}
 #bar{position:fixed;left:0;bottom:0;height:5px;transition:height .12s;width:0;background:var(--acc);z-index:20}
 #art{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;overscroll-behavior-y:contain;display:none}
@@ -263,7 +273,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v110</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v112</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
@@ -312,6 +322,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
       </section>
       <section data-c="gestures"><h2>Gestures</h2>
         <label class="opt"><span><b>Vibrations</b><small>A short vibration when a gesture reaches its threshold and when tapping the sync button.</small></span><input type="checkbox" class="tgl" id="o-vib"></label>
+        <div class="opt"><span><b>Hold delay</b><small>How long to keep the finger still past a gesture's threshold to switch to its "Then hold" action.</small></span><select id="o-hold"><option value="300">0.3 s</option><option value="400">0.4 s</option><option value="500">0.5 s</option><option value="600">0.6 s</option><option value="800">0.8 s</option><option value="1000">1 s</option></select></div>
         <h3>List</h3><div id="ogl"></div>
         <h3>Article</h3><div id="oga"></div></section>
       <section data-c="keyboard"><h2>Keyboard</h2>
@@ -344,6 +355,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <div class="pn"><b>Labels</b><div id="labs"></div><button id="close">Close</button></div>
 </div>
 <div id="toast"></div>
+<div id="gtip"></div>
 <div id="dsheet"><div class="bk"></div><div class="pn" id="dpn"></div></div>
 <div id="fsheet"><div class="bk"></div>
   <div class="pn"><b>Search and filter</b>
@@ -783,11 +795,12 @@ let y0=null;
 addEventListener('touchstart',e=>{
   y0=auth&&!location.hash&&opts.gListUp!='none'&&!cont&&e.touches.length==1&&atBottom()&&!zoomed()&&!e.target.closest(NOPULL)?e.touches[0].clientY:null;
 },{passive:true});
-addEventListener('touchmove',e=>{if(y0!=null)pull(y0-e.touches[0].clientY)},{passive:true});
+addEventListener('touchmove',e=>{if(y0!=null){const t=e.touches[0];barHold('lup','list',opts.gListUpH,pull(y0-t.clientY),t,'#bar')}},{passive:true});
 addEventListener('touchend',e=>{
-  if(y0!=null&&y0-e.changedTouches[0].clientY>150)listAction(opts.gListUp);
+  if(y0!=null){const a=holdAct('lup',opts.gListUp,opts.gListUpH);if(y0-e.changedTouches[0].clientY>150)listAction(a)}
   y0=null;armed=false;$('#bar').style.width=0;$('#bar').classList.remove('full');
 });
+addEventListener('touchcancel',()=>{if(y0==null)return;holdStop('lup');y0=null;armed=false;$('#bar').style.width=0;$('#bar').classList.remove('full')});
 
 /* pull down at the top of the list (progress bar at the top, the list follows the finger) */
 let y3=null;
@@ -797,14 +810,14 @@ addEventListener('touchstart',e=>{
 addEventListener('touchmove',e=>{
   if(y3==null||(sw&&sw.lock))return;
   const d=e.touches[0].clientY-y3,l=$('#list');
-  topBar(d);l.style.transition='none';l.style.transform=d>0?'translateY('+Math.min(d,250)*0.4+'px)':'';
+  barHold('ldown','list',opts.gListDownH,topBar(d),e.touches[0],'#tbar');l.style.transition='none';l.style.transform=d>0?'translateY('+Math.min(d,250)*0.4+'px)':'';
 },{passive:true});
 const listDownEnd=e=>{
   if(y3==null)return;
-  const go=e.type=='touchend'&&!(sw&&sw.lock)&&e.changedTouches[0].clientY-y3>150,l=$('#list');
+  const go=e.type=='touchend'&&!(sw&&sw.lock)&&e.changedTouches[0].clientY-y3>150,l=$('#list'),act=holdAct('ldown',opts.gListDown,opts.gListDownH);
   y3=null;armed2=false;$('#tbar').style.width=0;$('#tbar').classList.remove('full');
   if(l.style.transform){l.style.transition='transform .2s';l.style.transform=''}
-  if(go)listAction(opts.gListDown);
+  if(go)listAction(act);
 };
 addEventListener('touchend',listDownEnd);
 addEventListener('touchcancel',listDownEnd);
@@ -839,16 +852,19 @@ L.addEventListener('touchmove',e=>{
   const full=m>=90;
   if(full&&!sw.full)buzz();
   sw.full=full;sw.a.classList.toggle('full',full);
+  const c=sw.a,ha=sw.dir>0?opts.gCardRightH:opts.gCardLeftH,pa=sw.act;
+  if(full)holdArm('card','card',ha,e.touches[0],on=>{c.classList.toggle('hold',on);c.style.setProperty('--ic',cardIcon(on?ha:pa))});else holdStop('card');
 },{passive:false});
 const swEnd=e=>{
   if(!sw)return;
   const g=sw;sw=null;
   if(!g.lock)return;
+  const act=holdAct('card',g.act,g.dir>0?opts.gCardRightH:opts.gCardLeftH);
   swiped=true;setTimeout(()=>swiped=false,400);
   g.a.style.transition='transform .2s';g.a.style.transform='';
-  setTimeout(()=>{g.a.classList.remove('sw','swl','full');g.a.style.transition='';g.a.style.removeProperty('--ic')},220);
+  setTimeout(()=>{g.a.classList.remove('sw','swl','full','hold');g.a.style.transition='';g.a.style.removeProperty('--ic')},220);
   const it=items[+g.a.dataset.i];
-  if(e.type=='touchend'&&g.full&&it)cardAction(g.act,it,g.a);
+  if(e.type=='touchend'&&g.full&&it)cardAction(act,it,g.a);
 };
 L.addEventListener('touchend',swEnd);
 L.addEventListener('touchcancel',swEnd);
@@ -885,6 +901,29 @@ async function toggleRead(a){
   }catch(e){tok='';if(e.message!='auth')toast('Sync failed')}
 }
 
+/* swipe and hold: a gesture kept past its threshold with the finger still for opts.holdMs ms switches to its hold action
+   (option <gesture>H): double vibration, its name in #gtip, and show(true) for the gesture's own feedback.
+   Moving more than 12 px restarts the wait; going back under the threshold (holdStop) drops it. One gesture at a time (k) */
+let hold={k:null,t:0,on:false};
+function holdArm(k,kind,act,t,show){
+  if(!act||act=='none')return;
+  if(hold.k!==k){holdStop();hold={k,t:0,on:false,x:t.clientX,y:t.clientY,show}}
+  if(hold.on)return;
+  if(!hold.t||Math.hypot(t.clientX-hold.x,t.clientY-hold.y)>12){
+    clearTimeout(hold.t);hold.x=t.clientX;hold.y=t.clientY;
+    hold.t=setTimeout(()=>{hold.t=0;hold.on=true;buzz([20,70,20]);const g=$('#gtip');g.textContent=GACT[kind][act];g.classList.add('on');if(show)show(true)},+opts.holdMs||500);
+  }
+}
+function holdStop(k){
+  if(k&&hold.k!==k)return;
+  clearTimeout(hold.t);if(hold.on){$('#gtip').classList.remove('on');if(hold.show)hold.show(false)}
+  hold={k:null,t:0,on:false};
+}
+/* action to run at the end of gesture k: the hold action if it was reached */
+const holdAct=(k,act,hact)=>{const h=hold.k===k&&hold.on;holdStop(k);return h?hact:act};
+/* progress bars: hold on the bar el while full */
+const barHold=(k,kind,hact,full,t,el)=>full?holdArm(k,kind,hact,t,on=>$(el).classList.toggle('hold',on)):holdStop(k);
+
 /* pull-up progress bar + short vibration when full (if the browser allows it) */
 let armed=false;
 const pull=d=>{
@@ -892,7 +931,7 @@ const pull=d=>{
   const full=d>150;
   if(full&&!armed)buzz();
   $('#bar').classList.toggle('full',full);
-  armed=full;
+  armed=full;return full;
 };
 
 /* pull up at the end of an article: back to the list */
@@ -907,15 +946,15 @@ const dropArt=()=>{const el=inEl();if(!el.style.transform)return;el.style.transi
 $('#art').addEventListener('touchmove',e=>{
   if(y1==null||slock)return;
   const d=y1-e.touches[0].clientY;
-  pull(d);
+  barHold('aup','art',opts.gArtUpH,pull(d),e.touches[0],'#bar');
   /* short article: pull-up and pull-down are both armed, each one only moves the content in its own direction */
   if(d>0)liftArt(d);else if(y2==null)liftArt(0);
 },{passive:true});
 const pullEnd=e=>{
-  const go=y1!=null&&!slock&&e.type=='touchend'&&y1-e.changedTouches[0].clientY>150;
+  const go=y1!=null&&!slock&&e.type=='touchend'&&y1-e.changedTouches[0].clientY>150,act=holdAct('aup',opts.gArtUp,opts.gArtUpH);
   if(y1!=null&&!slock)dropArt();
   y1=null;armed=false;$('#bar').style.width=0;$('#bar').classList.remove('full');
-  if(go)artAction(opts.gArtUp);
+  if(go)artAction(act);
 };
 $('#art').addEventListener('touchend',pullEnd);
 $('#art').addEventListener('touchcancel',pullEnd);
@@ -1010,11 +1049,12 @@ $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();co
 
 /* options (stored in the browser) */
 let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
-  gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev'};
+  gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev',
+  holdMs:500,gCardRightH:'none',gCardLeftH:'none',gListUpH:'none',gListDownH:'none',gArtUpH:'none',gArtDownH:'none',gArtLeftH:'none',gArtRightH:'none'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
 const saveOpts=()=>{ls.opts=JSON.stringify(opts)};
 /* haptic feedback (option); Chrome ignores it until the first tap after a reload, and in the phone's silent mode */
-const buzz=()=>{if(opts.vibrate&&navigator.vibrate){try{navigator.vibrate(20)}catch{}}};
+const buzz=(p=20)=>{if(opts.vibrate&&navigator.vibrate){try{navigator.vibrate(p)}catch{}}};
 $('#o-scroll').checked=opts.markScroll;
 $('#o-vib').checked=opts.vibrate;
 $('#o-order').value=opts.order;
@@ -1111,9 +1151,21 @@ for(const [k,kind,label] of GESTURES){
   row.className='opt';b.textContent=label;sp.append(b);
   for(const [v,t] of Object.entries(GACT[kind])){const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)}
   if(!GACT[kind][opts[k]])opts[k]=kind=='list'?'refresh':'none';
-  sel.value=opts[k];sel.onchange=()=>{opts[k]=sel.value;saveOpts();applyGestures()};
-  row.append(sp,sel);$(kind=='art'?'#oga':'#ogl').append(row);   /* two sub-sections: list (cards and list pulls), article */
+  const box=$(kind=='art'?'#oga':'#ogl');   /* two sub-sections: list (cards and list pulls), article */
+  row.append(sp,sel);box.append(row);
+  /* swipe and hold: second action, under its gesture (off while the gesture itself does nothing) */
+  let hs=null;
+  if(k!='gCardLong'){
+    const hk=k+'H',hr=document.createElement('div'),hp=document.createElement('span'),hb=document.createElement('b');
+    hs=document.createElement('select');hr.className='opt sub';row.classList.add('pri');hb.textContent='↳ Then hold';hp.append(hb);
+    for(const [v,t] of Object.entries(GACT[kind])){const o=document.createElement('option');o.value=v;o.textContent=t;hs.append(o)}
+    if(!GACT[kind][opts[hk]])opts[hk]='none';
+    hs.value=opts[hk];hs.disabled=opts[k]=='none';hs.onchange=()=>{opts[hk]=hs.value;saveOpts()};
+    hr.append(hp,hs);box.append(hr);
+  }
+  sel.value=opts[k];sel.onchange=()=>{opts[k]=sel.value;if(hs)hs.disabled=sel.value=='none';saveOpts();applyGestures()};
 }
+$('#o-hold').value=opts.holdMs;$('#o-hold').onchange=e=>{opts.holdMs=+e.target.value;saveOpts()};
 function applyGestures(){
   const h=$('#endhint');h.hidden=opts.gListUp=='none';
   h.textContent=opts.gListUp=='refresh'?'Pull up from the bottom of the list to refresh without marking as read.':'Or pull up from the bottom of the list.';
@@ -1449,7 +1501,7 @@ const topBar=d=>{
   $('#tbar').style.width=Math.min(100,Math.max(0,d/1.5))+'%';
   const full=d>150;
   if(full&&!armed2)buzz();
-  $('#tbar').classList.toggle('full',full);armed2=full;
+  $('#tbar').classList.toggle('full',full);armed2=full;return full;
 };
 $('#art').addEventListener('touchstart',e=>{
   y2=opts.gArtDown!='none'&&$('#art').scrollTop<=0&&e.touches.length==1&&!(window.visualViewport&&visualViewport.scale>1.01)?e.touches[0].clientY:null;
@@ -1457,14 +1509,14 @@ $('#art').addEventListener('touchstart',e=>{
 $('#art').addEventListener('touchmove',e=>{
   if(y2==null||slock)return;
   const d=e.touches[0].clientY-y2;
-  topBar(d);
+  barHold('adown','art',opts.gArtDownH,topBar(d),e.touches[0],'#tbar');
   if(d>0)liftArt(-d);else if(y1==null)liftArt(0);
 },{passive:true});
 const downEnd=e=>{
-  const go=y2!=null&&!slock&&e.type=='touchend'&&e.changedTouches[0].clientY-y2>150;
+  const go=y2!=null&&!slock&&e.type=='touchend'&&e.changedTouches[0].clientY-y2>150,act=holdAct('adown',opts.gArtDown,opts.gArtDownH);
   if(y2!=null&&!slock)dropArt();
   y2=null;armed2=false;$('#tbar').style.width=0;$('#tbar').classList.remove('full');
-  if(go)artAction(opts.gArtDown);
+  if(go)artAction(act);
 };
 $('#art').addEventListener('touchend',downEnd);
 $('#art').addEventListener('touchcancel',downEnd);
@@ -1507,15 +1559,16 @@ $('#art').addEventListener('touchmove',e=>{
   const full=Math.abs(dx)>=90;
   if(full&&!sfull)buzz();
   sfull=full;
+  if(full)holdArm('aswipe','art',dx<0?opts.gArtLeftH:opts.gArtRightH,e.touches[0]);else holdStop('aswipe');
 },{passive:false});
 const swipeEnd=()=>{
   if(sx==null)return;
   const el=inEl();el.style.transition='transform .15s';el.style.transform='';
-  const dx=sd,go=slock&&sfull;sx=null;slock=false;
-  if(go)artAction(dx<0?opts.gArtLeft:opts.gArtRight);
+  const dx=sd,go=slock&&sfull,act=holdAct('aswipe',dx<0?opts.gArtLeft:opts.gArtRight,dx<0?opts.gArtLeftH:opts.gArtRightH);sx=null;slock=false;
+  if(go)artAction(act);
 };
 $('#art').addEventListener('touchend',swipeEnd);
-$('#art').addEventListener('touchcancel',()=>{if(sx!=null){const el=inEl();el.style.transition='transform .15s';el.style.transform='';sx=null;slock=false}});
+$('#art').addEventListener('touchcancel',()=>{holdStop('aswipe');if(sx!=null){const el=inEl();el.style.transition='transform .15s';el.style.transform='';sx=null;slock=false}});
 
 /* two-column layout (wide screens): the list scrolls in #left, the article in #art */
 const HTML=document.documentElement;
