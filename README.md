@@ -21,17 +21,17 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 
 | Gesture | Default action | Other actions |
 |---|---|---|
-| Swipe a card right / left in the list | Star / Labels | Open in browser, Share |
-| Long press a card in the list | Toggle read / unread | (not configurable) |
+| Swipe a card right / left in the list | Star / Labels | Read / unread, Open in browser, Share |
+| Long press a card in the list | Read / unread | Star, Labels, Open in browser, Share |
 | Pull up at the end of the list | Mark all as read and refresh | Refresh |
 | Pull down at the top of the list | Refresh | Mark all as read and refresh |
-| Swipe left / right on an article | Next / Previous article | Close, Star, Labels, Open, Share |
-| Pull up at the end / down at the top of an article | Close | Next, Previous, Star, Labels, Open, Share |
+| Swipe left / right on an article | Next / Previous article | Close, Read / unread, Star, Labels, Open, Share |
+| Pull up at the end / down at the top of an article | Close | Next, Previous, Read / unread, Star, Labels, Open, Share |
 
 Gestures give visual feedback (the content follows the finger, progress bar) and a short vibration at the threshold.
 
 **Options**, grouped in categories:
-- *Interface*: list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (including where the space between left and right buttons goes).
+- *Interface*: list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
 - *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).
 - *Gestures*: vibrations on or off, and the action of each gesture.
 - *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, 1 / 2 / 3 views, comma options.

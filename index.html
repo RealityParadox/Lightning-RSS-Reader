@@ -169,7 +169,6 @@ html.loading #top svg{animation:spin 1s linear infinite}
 #ocats a .chev{width:22px;height:22px;color:var(--dim)}
 #opts h2{display:none;margin:12px 0 4px;font-size:calc(20px*var(--ifs,1))}
 #opts h3{margin:24px 0 0;font-size:calc(13px*var(--ifs,1));font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
-.ohint{margin:0;padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:calc(14px*var(--ifs,1))}
 @media (min-width:900px){
   #opts .olay{display:flex;gap:32px;max-width:1000px;margin:0 auto;padding:16px}
   #ocats{flex:none;width:240px;margin:0;gap:2px;position:sticky;top:64px;align-self:flex-start}
@@ -264,7 +263,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v109</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v110</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
@@ -314,7 +313,6 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
       <section data-c="gestures"><h2>Gestures</h2>
         <label class="opt"><span><b>Vibrations</b><small>A short vibration when a gesture reaches its threshold and when tapping the sync button.</small></span><input type="checkbox" class="tgl" id="o-vib"></label>
         <h3>List</h3><div id="ogl"></div>
-        <p class="ohint">Long press an article: mark as read or unread.</p>
         <h3>Article</h3><div id="oga"></div></section>
       <section data-c="keyboard"><h2>Keyboard</h2>
         <label class="opt"><span><b>Keyboard shortcuts</b><small>Tap a key below to change it, then press the new key. Backspace removes it.</small></span><input type="checkbox" class="tgl" id="o-kb"></label>
@@ -340,7 +338,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   </div>
 </div>
 <div id="art"><div class="in"></div>
-  <div id="tb"><button id="tbclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><button id="star" aria-label="Star"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="starp" d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg></button><a id="open" target="_blank" rel="noopener" aria-label="Open in browser"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a><button id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button><button id="lab" aria-label="Labels"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="labp" d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z"/></svg></button></div>
+  <div id="tb"><button id="tbclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><button id="star" aria-label="Star"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="starp" d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg></button><button id="tbread" aria-label="Mark as read / unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="readp" d="M16.59 7.58L10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg></button><a id="open" target="_blank" rel="noopener" aria-label="Open in browser"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a><button id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button><button id="lab" aria-label="Labels"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="labp" d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z"/></svg></button></div>
 </div>
 <div id="sheet"><div class="bk"></div>
   <div class="pn"><b>Labels</b><div id="labs"></div><button id="close">Close</button></div>
@@ -360,13 +358,14 @@ const R=location.origin+'/api/greader.php/reader/api/0/',READ='user/-/state/com.
 let knownMax=0n,reorder=false,cont='',gen=0,moreBusy=false,auth=ls.auth||'',tok='',items=[],timer,busy=false,lastSync=0,view='unread',unreadN=0;
 /* configurable gestures (Options > Gestures): actions available for list gestures and for article gestures */
 const GACT={
-  card:{none:'Nothing',star:'Star / unstar',labels:'Labels',open:'Open in browser',share:'Share'},
+  card:{none:'Nothing',read:'Mark as read / unread',star:'Star / unstar',labels:'Labels',open:'Open in browser',share:'Share'},
   list:{none:'Nothing',refresh:'Refresh',markRefresh:'Mark all as read and refresh'},
-  art:{none:'Nothing',close:'Close the article',next:'Next article',prev:'Previous article',star:'Star / unstar',labels:'Labels',open:'Open in browser',share:'Share'},
+  art:{none:'Nothing',close:'Close the article',next:'Next article',prev:'Previous article',read:'Mark as read / unread',star:'Star / unstar',labels:'Labels',open:'Open in browser',share:'Share'},
 };
 const GESTURES=[
   ['gCardRight','card','Swipe an article right'],
   ['gCardLeft','card','Swipe an article left'],
+  ['gCardLong','card','Long press an article'],
   ['gListDown','list','Pull down at the top'],
   ['gListUp','list','Pull up at the end'],
   ['gArtLeft','art','Swipe left'],
@@ -552,7 +551,7 @@ $('#list').onclick=e=>{
   if(swiped)return;const a=e.target.closest('article');if(!a)return;
   /* feed set to "open in the browser" (Options > Feeds, per device): open the original page and mark the article read */
   const it=items[+a.dataset.i];
-  if(it&&itemUrl(it)&&opts.direct.includes(it.origin&&it.origin.streamId)){openItem(it);if(view=='unread')markRead(it.id,a);else markRead(it.id);return}
+  if(it&&itemUrl(it)&&opts.direct.includes(it.origin&&it.origin.streamId)){openItem(it);setTag(it,READ,true);if(view=='unread')markRead(it.id,a);else markRead(it.id);return}
   const h='#a/'+a.dataset.i;if(wide()){history.replaceState(null,'',h);route()}else sub(h,1);
 };
 
@@ -576,13 +575,14 @@ async function loadLabels(){
   if(labels)return;
   try{const d=await(await api(R+'tag/list?output=json')).json();labels=d.tags.filter(t=>t.type=='tag').map(t=>t.id)}catch{}
 }
-const IC={star:'M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z',starOn:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',lab:'M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z',labOn:'M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'};
+const IC={star:'M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z',starOn:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',lab:'M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z',read:'M16.59 7.58L10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z',readOn:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',labOn:'M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'};
 function updateTb(){
   if(!cur)return;
   const u=cur.canonical&&cur.canonical[0]&&cur.canonical[0].href;
   $('#open').hidden=!u;$('#share').hidden=!u;if(u)$('#open').href=u;
   const s=has(cur,STAR);
   $('#starp').setAttribute('d',s?IC.starOn:IC.star);$('#star').classList.toggle('on',s);
+  const r=has(cur,READ);$('#readp').setAttribute('d',r?IC.readOn:IC.read);$('#tbread').classList.toggle('on',r);
   const n=labels?labels.filter(l=>has(cur,l)).length:0;
   $('#labp').setAttribute('d',n?IC.labOn:IC.lab);$('#lab').classList.toggle('on',n>0);
 }
@@ -606,6 +606,7 @@ async function change(it,t,on,undo){
   if(!await tag(it.id,on?[t]:[],on?[]:[t])){setTag(it,t,!on);updateTb();paintStar(it,t);if(undo)undo();toast('Failed, try again')}
 }
 $('#star').onclick=()=>cur&&change(cur,STAR,!has(cur,STAR));
+$('#tbread').onclick=()=>cur&&readItem(cur);
 async function openSheet(it,top){
   $('#sheet').classList.toggle('top',!!top);
   if(!it)return;
@@ -652,7 +653,7 @@ function route(){
   hint.textContent=opts.gArtUp=='close'?'Pull up to go back to the list':'Pull up: '+GACT.art[opts.gArtUp];hint.hidden=opts.gArtUp=='none';
   c.append(h,meta,body,hint);v.classList.add('on');v.scrollTop=0;
   updateTb();loadLabels().then(updateTb);
-  if(!has(it,'user/-/state/com.google/read'))markRead(it.id,document.querySelector('#list article[data-i="'+m[1]+'"]'));
+  if(!has(it,READ)){setTag(it,READ,true);updateTb();markRead(it.id,document.querySelector('#list article[data-i="'+m[1]+'"]'))}
 }
 addEventListener('hashchange',route);
 /* history: opening an article (phones) or the options pushes an entry whose state holds its depth above the list
@@ -847,30 +848,32 @@ const swEnd=e=>{
   g.a.style.transition='transform .2s';g.a.style.transform='';
   setTimeout(()=>{g.a.classList.remove('sw','swl','full');g.a.style.transition='';g.a.style.removeProperty('--ic')},220);
   const it=items[+g.a.dataset.i];
-  if(e.type=='touchend'&&g.full&&it)cardAction(g.act,it);
+  if(e.type=='touchend'&&g.full&&it)cardAction(g.act,it,g.a);
 };
 L.addEventListener('touchend',swEnd);
 L.addEventListener('touchcancel',swEnd);
 
-/* long press on a card (500 ms, still finger): toggle read / unread. Any move cancels it (scroll, swipe);
+/* long press on a card (500 ms, still finger): the configured card action (gCardLong, default read / unread). Any move cancels it (scroll, swipe);
    once it fired, the touchend is cancelled so no click opens the article */
 let lp=null,lpFired=false,lpTouch=0;
 const lpCancel=()=>{if(lp){clearTimeout(lp.t);lp=null}};
 L.addEventListener('touchstart',e=>{
   lpCancel();lpFired=false;lpTouch=Date.now();
   const a=e.target.closest('article');
-  if(!a||e.touches.length!=1||zoomed())return;
-  lp={x:e.touches[0].clientX,y:e.touches[0].clientY,t:setTimeout(()=>{lp=null;lpFired=true;sw=null;toggleRead(a)},500)};
+  if(!a||e.touches.length!=1||zoomed()||opts.gCardLong=='none')return;
+  lp={x:e.touches[0].clientX,y:e.touches[0].clientY,t:setTimeout(()=>{lp=null;lpFired=true;sw=null;buzz();const it=items[+a.dataset.i];if(it)cardAction(opts.gCardLong,it,a)},500)};
 },{passive:true});
 L.addEventListener('touchmove',e=>{if(lp&&Math.hypot(e.touches[0].clientX-lp.x,e.touches[0].clientY-lp.y)>10)lpCancel()},{passive:true});
 L.addEventListener('touchend',e=>{lpCancel();if(lpFired){lpFired=false;if(e.cancelable)e.preventDefault()}});
 L.addEventListener('touchcancel',lpCancel);
 /* no browser context menu (image menu, text selection) on a card pressed with a finger */
 L.addEventListener('contextmenu',e=>{if(e.target.closest('article')&&Date.now()-lpTouch<3000)e.preventDefault()});
+/* read / unread from the article (toolbar, gesture, keyboard): through its list card */
+function readItem(it){const c=document.querySelector('#list article[data-id="'+it.id+'"]');if(c)toggleRead(c)}
 async function toggleRead(a){
   const it=items[+a.dataset.i];if(!it)return;
   const id=it.id,wasRead=view=='unread'?a.classList.contains('read'):has(it,READ);
-  buzz();setTag(it,READ,!wasRead);
+  setTag(it,READ,!wasRead);if(it===cur)updateTb();
   if(!wasRead){delete a.dataset.keep;markRead(id,view=='unread'?a:null);toast('Marked as read');return}
   /* back to unread: kept out of the mark-as-read-on-scroll, until the next refresh */
   readSess.delete(id);a.classList.remove('read');delete a.dataset.done;a.dataset.keep=1;updateCount();
@@ -1007,7 +1010,7 @@ $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();co
 
 /* options (stored in the browser) */
 let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
-  gCardRight:'star',gCardLeft:'labels',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev'};
+  gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
 const saveOpts=()=>{ls.opts=JSON.stringify(opts)};
 /* haptic feedback (option); Chrome ignores it until the first tap after a reload, and in the phone's silent mode */
@@ -1123,7 +1126,7 @@ const KEYS={next:['Next article','j'],prev:['Previous article','k'],open:['Open 
   markRefresh:['Mark all as read and refresh','A'],search:['Search and filter','/'],vUnread:['Unread view','1'],vRead:['Read view','2'],
   vStarred:['Starred view','3'],options:['Options',',']};
 /* toolbar buttons whose tooltip shows their shortcut */
-const KBTN={star:'star',open:'open',share:'share',labels:'lab',close:'tbclose',refresh:'top',search:'srch',vUnread:'vu',vRead:'vr',vStarred:'vs',options:'gear'};
+const KBTN={read:'tbread',star:'star',open:'open',share:'share',labels:'lab',close:'tbclose',refresh:'top',search:'srch',vUnread:'vu',vRead:'vr',vStarred:'vs',options:'gear'};
 const keyName=k=>!k?'—':k==' '?'Space':k=='Escape'?'Esc':/^[A-Z]$/.test(k)?'Shift+'+k:{ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[k]||(k.length==1?k.toUpperCase():k);
 /* saved map + defaults for actions added later (unless their key is taken) */
 for(const [a,[,d]] of Object.entries(KEYS))if(!(a in opts.keys))opts.keys[a]=Object.values(opts.keys).includes(d)?'':d;
@@ -1186,7 +1189,7 @@ addEventListener('keydown',e=>{
   if(['open','read','star','labels','share','close'].includes(a)&&!art)return;
   e.preventDefault();
   if(a=='next'||a=='prev')kbStep(a=='next'?1:-1);
-  else if(a=='read'){const c=document.querySelector('#list article[data-id="'+cur.id+'"]');if(c)toggleRead(c)}
+  else if(a=='read')readItem(cur);
   else if(['open','star','labels','share','close'].includes(a))artAction(a);
   else if(a=='refresh'||a=='markRefresh')listAction(a);
   else if(a=='search'){if(phoneArt)closeArticle();$('#srch').click()}
@@ -1199,6 +1202,7 @@ function artAction(a){
   if(!cur)return;
   if(a=='next')step(1);
   else if(a=='prev')step(-1);
+  else if(a=='read')readItem(cur);
   else if(a=='star'){const on=!has(cur,STAR);change(cur,STAR,on);toast(on?'Starred':'Star removed')}
   else if(a=='labels')openSheet(cur);
   else if(a=='open')openItem(cur);
@@ -1207,16 +1211,18 @@ function artAction(a){
 /* swipe on a list card: text shown in the revealed area, and the action on that article */
 /* same icons as the article toolbar buttons (filled star), as SVG data URLs for the CSS mask */
 const svgUrl=d=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+d+'"/></svg>')+'")';
-const cardIcon=a=>svgUrl(a=='star'?IC.starOn:a=='labels'?IC.lab:$('#'+a+' svg path').getAttribute('d'));
-function cardAction(a,it){
-  if(a=='star')change(it,STAR,!has(it,STAR));
+const cardIcon=a=>svgUrl(a=='star'?IC.starOn:a=='labels'?IC.lab:a=='read'?IC.readOn:$('#'+a+' svg path').getAttribute('d'));
+/* card: the list card of it (for read / unread) */
+function cardAction(a,it,card){
+  if(a=='read'){if(card)toggleRead(card)}
+  else if(a=='star')change(it,STAR,!has(it,STAR));
   else if(a=='labels')openSheet(it);
   else if(a=='open')openItem(it);
   else if(a=='share')shareItem(it);
 }
 /* toolbar buttons: order and on/off (Options > Interface), for the article toolbar (tb*) and the list toolbar (lb*).
    defs: key -> [element id, label]; keys in fixed have no on/off switch */
-const TBB={close:['tbclose','Close'],star:['star','Star'],open:['open','Open in browser'],share:['share','Share'],lab:['lab','Labels']};
+const TBB={close:['tbclose','Close'],read:['tbread','Mark as read / unread'],star:['star','Star'],open:['open','Open in browser'],share:['share','Share'],lab:['lab','Labels']};
 const LBB={unread:['vu','Unread view'],read:['vr','Read view'],starred:['vs','Starred view'],space:['ver','Space and version'],
   search:['srch','Search and filter'],refresh:['top','Refresh'],options:['gear','Options']};
 const UPI='M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z',DNI='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z',SPI='M18 9v4H6V9H4v6h16V9z';
@@ -1252,6 +1258,8 @@ function barEditor(p,defs,bar,box,fixed,done){
   });
   if(done)done();
 }
+/* the read / unread button is new and optional: off unless the saved order already knows it */
+if(!opts.tbOrder.includes('read'))opts.tbOff=[...opts.tbOff.filter(k=>k!='read'),'read'];
 function applyTb(){
   const tb=$('#tb');
   barEditor('tb',TBB,tb,$('#otb'),[],()=>{
