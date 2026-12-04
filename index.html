@@ -270,6 +270,27 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 #fsheet .fcat.open .fexp{transform:rotate(90deg);color:var(--acc)}
 #fsheet .ffeeds{padding-left:28px}
 #fsheet .ffeeds label span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nsheet{position:fixed;inset:0;z-index:40;display:none}
+#nsheet.on{display:block}
+#nsheet .bk{position:absolute;inset:0;background:#0008}
+#nsheet .pn{position:absolute;left:0;top:0;bottom:0;width:min(340px,85vw);overflow-y:auto;overscroll-behavior:contain;background:var(--card);padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 0 24px #0006}
+#nsheet .nh{padding:16px 16px 4px;font:700 calc(12px*var(--ifs,1)) system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+#nsheet .nrow{display:flex;align-items:center}
+#nsheet .nexp{flex:none;width:40px;align-self:stretch;margin-left:4px;border:0;background:none;color:var(--dim);display:flex;align-items:center;justify-content:center}
+#nsheet .nexp svg{width:22px;height:22px;transition:transform .15s}
+#nsheet .nrow.open .nexp svg{transform:rotate(90deg)}
+#nsheet .nit{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 16px;border:0;background:none;color:var(--ink);font:calc(15px*var(--ifs,1)) system-ui,sans-serif;text-align:left}
+#nsheet .nrow .nit{padding-left:4px}
+#nsheet .nfeeds .nit{padding-left:44px;font-size:calc(14px*var(--ifs,1))}
+#nsheet .nit .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nsheet .nit .n{flex:none;color:var(--dim);font-size:calc(13px*var(--ifs,1))}
+#nsheet .nit img{flex:none;width:16px;height:16px;border-radius:3px}
+#nsheet .nit.on{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#navsel{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--line);color:var(--acc);font:600 calc(14px*var(--ifs,1)) system-ui,sans-serif}
+#navsel span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#navsel button{flex:none;display:flex;padding:6px;border:0;background:none;color:var(--dim)}
+#navsel svg{width:20px;height:20px}
+#navb.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:10px}
 #srch.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:10px}
 </style>
 </head>
@@ -280,7 +301,8 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v118</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v119</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="navsel" hidden><span></span><button type="button" id="navx" aria-label="Show all articles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
 <div id="end" hidden>
@@ -377,6 +399,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 <div id="toast"></div>
 <div id="gtip"></div>
 <div id="dsheet"><div class="bk"></div><div class="pn" id="dpn"></div></div>
+<div id="nsheet"><div class="bk"></div><nav class="pn" id="nlist" aria-label="Categories and feeds"></nav></div>
 <div id="fsheet"><div class="bk"></div>
   <div class="pn"><b>Search and filter</b>
     <input id="fq" type="search" placeholder="Search articles…" enterkeyhint="search" autocomplete="off">
@@ -406,7 +429,7 @@ const GESTURES=[
   ['gArtUp','art','Pull up at the end'],
 ];
 /* touches that must not start a list pull (popups, options, the article pane in wide mode) */
-const NOPULL='#sheet,#fsheet,#dsheet,#opts,#art,#login';
+const NOPULL='#sheet,#fsheet,#nsheet,#dsheet,#opts,#art,#login';
 const pending=new Set(JSON.parse(ls.pending||'[]'));
 const save=()=>ls.pending=JSON.stringify([...pending]);
 /* toast(text): short message; toast(text,action,ms): tappable message that runs action */
@@ -709,7 +732,7 @@ async function softSync(){
   try{
     await flush();
     const N=1000;
-    const d=await(await api(R+'stream/items/ids?output=json&s=user/-/state/com.google/reading-list&xt='+READ+'&n='+N)).json();
+    const d=await(await api(R+'stream/items/ids?output=json&s='+encodeURIComponent(navStream())+'&xt='+READ+'&n='+N)).json();
     const refs=(d.itemRefs||[]).map(r=>idNum(r.id));
     const unread=new Set(refs.map(String));
     const oldest=refs.length>=N?refs.reduce((a,b)=>a<b?a:b):null;   /* truncated list: don't judge older articles */
@@ -755,7 +778,13 @@ addEventListener('keydown',snapSeen,{capture:true});
 const pageItems=(v,d)=>v=='unread'?d.items.filter(i=>!pending.has(i.id))
   :v=='read'?d.items.filter(i=>(i.categories||[]).includes('user/-/state/com.google/read'))
   :d.items;
-const viewUrl=v=>R+VIEWS[v][1]+(opts.order=='old'?'&r=o':'');
+/* navigation panel: nav = {id,name} of the category, label or feed shown, or null for everything. The unread and read
+   views ask the server for that stream (so a small feed is complete at once, instead of filtering loaded pages);
+   the starred view filters its items (navMatch() in matches()) */
+let nav=null;
+const navStream=()=>nav?nav.id:'user/-/state/com.google/reading-list';
+const streamPath=id=>id.startsWith(LBL)?LBL+encodeURIComponent(id.slice(LBL.length)):id;
+const viewUrl=v=>R+(nav&&v!='starred'?'stream/contents/'+streamPath(nav.id)+'?output=json&n='+(v=='read'?300:200)+'&xt='+(v=='read'?'user/-/state/com.google/unread':READ):VIEWS[v][1])+(opts.order=='old'?'&r=o':'');
 /* lazy loading: while the server has more (continuation), "Loading more…" replaces the end-of-list button,
    and reaching it (2 screens ahead) appends the next page */
 function showMore(){
@@ -807,7 +836,7 @@ async function refresh(mark=true,auto=false){
     readSess.clear();
     knownMax=rawItems.reduce((m,i)=>{const n=idNum(i.id);return n>m?n:m},0n);
     /* oldest first: the newest unread articles may not be loaded, ask for the newest id so softSync only reports articles that arrived since */
-    if(v=='unread'&&opts.order=='old')try{const r=(await(await api(R+'stream/items/ids?output=json&s=user/-/state/com.google/reading-list&xt='+READ+'&n=1')).json()).itemRefs||[];if(r[0]){const n=idNum(r[0].id);if(n>knownMax)knownMax=n}}catch{}
+    if(v=='unread'&&opts.order=='old')try{const r=(await(await api(R+'stream/items/ids?output=json&s='+encodeURIComponent(navStream())+'&xt='+READ+'&n=1')).json()).itemRefs||[];if(r[0]){const n=idNum(r[0].id);if(n>knownMax)knownMax=n}}catch{}
     items=rawItems.filter(matches);
     toList();
     $('#art').classList.remove('on');lastId=null;kbLast=-1;labels=null;route();
@@ -820,7 +849,7 @@ async function refresh(mark=true,auto=false){
 }
 $('#sync').onclick=()=>{buzz();refresh()};$('#top').onclick=()=>refresh(false);
 /* tapping the toolbar (outside its buttons) scrolls the list back to the top */
-$('#hd').addEventListener('click',e=>{if(!e.target.closest('#top,.vb,#srch,#gear'))toTop()});
+$('#hd').addEventListener('click',e=>{if(!e.target.closest('#top,.vb,#srch,#gear,#navb'))toTop()});
 
 /* pull up from the bottom of the list */
 const atBottom=()=>{const e=SC();return e.scrollTop+e.clientHeight>=e.scrollHeight-2};
@@ -1005,7 +1034,9 @@ function textOf(it){
   t.innerHTML=(it.summary&&it.summary.content)||(it.content&&it.content.content)||'';
   return it._t=norm((it.title||'')+' '+(it.origin&&it.origin.title||'')+' '+t.content.textContent);
 }
+const navMatch=it=>!nav||(nav.id.startsWith(LBL)?has(it,nav.id):(it.origin&&it.origin.streamId)==nav.id);
 function matches(it){
+  if(!navMatch(it))return false;
   if((filt.tags.length||filt.feeds.length)&&!filt.tags.some(t=>has(it,t))&&!filt.feeds.includes(it.origin&&it.origin.streamId))return false;
   if(filt.q){const T=textOf(it);for(const w of norm(filt.q).split(/\s+/).filter(Boolean))if(!T.includes(w))return false}
   return true;
@@ -1082,8 +1113,59 @@ $('#fclear').onclick=()=>{filt={q:'',tags:[],feeds:[]};closeFilter();applyFilter
 $('#fsheet .bk').onclick=closeFilter;
 $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();confirmFilter()}else if(e.key=='Escape')closeFilter()});
 
+/* navigation panel (list toolbar button): All articles, categories (feeds hidden behind a chevron), labels, with
+   server-side unread counts. Picking one drops the filter popup's categories / feeds (the search text stays) and reloads */
+const navOpen=new Set();let ncounts={};
+function navItem(id,name,icon){
+  const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('span');
+  b.type='button';b.className='nit'+((nav?nav.id:null)===id?' on':'');t.className='t';t.textContent=name;n.className='n';
+  const c=ncounts[id||'user/-/state/com.google/reading-list'];n.textContent=c?(c>=1000?'1000+':c):'';
+  if(icon&&opts.feedIcons){const im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=icon;b.append(im)}
+  b.append(t,n);b.onclick=()=>pickNav(id?{id,name}:null);return b;
+}
+function renderNav(){
+  const box=$('#nlist'),top=box.scrollTop;box.textContent='';
+  box.append(navItem(null,'All articles'));
+  if(!ftags){const p=document.createElement('div');p.className='nh';p.textContent='Loading…';box.append(p);return}
+  for(const [title,ids] of [['Categories',ftags.folders],['Labels',ftags.tags]]){
+    if(!ids.length)continue;
+    const h=document.createElement('div');h.className='nh';h.textContent=title;box.append(h);
+    ids.forEach(id=>{
+      const it=navItem(id,id.slice(LBL.length)),feeds=title=='Categories'&&ftags.feeds[id]||[];
+      if(title!='Categories'){box.append(it);return}
+      const row=document.createElement('div'),exp=document.createElement('button'),sub=document.createElement('div');
+      row.className='nrow';exp.type='button';exp.className='nexp';exp.innerHTML=CHEV;exp.setAttribute('aria-label','Show feeds');
+      exp.style.visibility=feeds.length?'':'hidden';
+      sub.className='nfeeds';sub.hidden=!navOpen.has(id);row.classList.toggle('open',!sub.hidden);
+      feeds.forEach(f=>sub.append(navItem(f.id,f.title,ficons&&ficons[f.id])));
+      exp.onclick=()=>{sub.hidden=!sub.hidden;row.classList.toggle('open',!sub.hidden);if(sub.hidden)navOpen.delete(id);else navOpen.add(id)};
+      row.append(exp,it);box.append(row,sub);
+    });
+  }
+  box.scrollTop=top;
+}
+async function openNav(){
+  /* the category of the feed shown starts open */
+  if(nav&&ftags)for(const c in ftags.feeds)if(ftags.feeds[c].some(f=>f.id==nav.id))navOpen.add(c);
+  renderNav();$('#nsheet').classList.add('on');
+  const [,u]=await Promise.all([loadAllTags(),api(R+'unread-count?output=json').then(r=>r.json()).catch(()=>null),loadIcons()]);
+  if(u){ncounts={};for(const c of u.unreadcounts||[])ncounts[c.id]=+c.count}
+  if(nav&&ftags)for(const c in ftags.feeds)if(ftags.feeds[c].some(f=>f.id==nav.id))navOpen.add(c);
+  if($('#nsheet').classList.contains('on'))renderNav();
+}
+const closeNav=()=>$('#nsheet').classList.remove('on');
+function showNav(){$('#navsel').hidden=!nav;$('#navsel span').textContent=nav?nav.name:'';$('#navb').classList.toggle('on',!!nav)}
+function pickNav(n){
+  closeNav();
+  nav=n;filt.tags=[];filt.feeds=[];$('#srch').classList.toggle('on',filtOn());showNav();
+  const go=()=>busy?setTimeout(go,200):refresh(false);go();
+}
+$('#navb').onclick=openNav;
+$('#nsheet .bk').onclick=closeNav;
+$('#navx').onclick=()=>pickNav(null);
+
 /* options (stored in the browser) */
-let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
+let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav','unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
   gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev',
   holdMs:500,gCardRightH:'none',gCardLeftH:'none',gListUpH:'none',gListDownH:'none',gArtUpH:'none',gArtDownH:'none',gArtLeftH:'none',gArtRightH:'none'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
@@ -1211,9 +1293,9 @@ applyGestures();
 const KEYS={next:['Next article','j'],prev:['Previous article','k'],open:['Open in the browser',' '],read:['Mark as read / unread','m'],
   star:['Star / unstar','s'],labels:['Labels','l'],share:['Share','S'],close:['Close the article','Escape'],refresh:['Refresh','r'],
   markRefresh:['Mark all as read and refresh','A'],search:['Search and filter','/'],vUnread:['Unread view','1'],vRead:['Read view','2'],
-  vStarred:['Starred view','3'],options:['Options',',']};
+  vStarred:['Starred view','3'],nav:['Categories and feeds','n'],options:['Options',',']};
 /* toolbar buttons whose tooltip shows their shortcut */
-const KBTN={read:'tbread',star:'star',open:'open',share:'share',labels:'lab',close:'tbclose',refresh:'top',search:'srch',vUnread:'vu',vRead:'vr',vStarred:'vs',options:'gear'};
+const KBTN={nav:'navb',read:'tbread',star:'star',open:'open',share:'share',labels:'lab',close:'tbclose',refresh:'top',search:'srch',vUnread:'vu',vRead:'vr',vStarred:'vs',options:'gear'};
 const keyName=k=>!k?'—':k==' '?'Space':k=='Escape'?'Esc':/^[A-Z]$/.test(k)?'Shift+'+k:{ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[k]||(k.length==1?k.toUpperCase():k);
 /* saved map + defaults for actions added later (unless their key is taken) */
 for(const [a,[,d]] of Object.entries(KEYS))if(!(a in opts.keys))opts.keys[a]=Object.values(opts.keys).includes(d)?'':d;
@@ -1267,8 +1349,8 @@ addEventListener('keydown',e=>{
   if(!opts.kb||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!HTML.classList.contains('ready'))return;
   const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
   if(location.hash.startsWith('#options')||$('#dsheet').classList.contains('on'))return;   /* the options have their own Esc */
-  if(e.key=='Escape'&&($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on'))){$('#sheet').classList.remove('on');closeFilter();return}
-  if($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on'))return;
+  if(e.key=='Escape'&&($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on')||$('#nsheet').classList.contains('on'))){$('#sheet').classList.remove('on');closeFilter();closeNav();return}
+  if($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on')||$('#nsheet').classList.contains('on'))return;
   const a=Object.keys(KEYS).find(x=>opts.keys[x]&&opts.keys[x]==e.key);if(!a)return;
   if(e.repeat&&a!='next'&&a!='prev')return;
   const art=artShown(),phoneArt=art&&!wide();
@@ -1280,6 +1362,7 @@ addEventListener('keydown',e=>{
   else if(['open','star','labels','share','close'].includes(a))artAction(a);
   else if(a=='refresh'||a=='markRefresh')listAction(a);
   else if(a=='search'){if(phoneArt)closeArticle();$('#srch').click()}
+  else if(a=='nav'){if(phoneArt)closeArticle();openNav()}
   else if(a=='options')$('#gear').click();
   else setView({vUnread:'unread',vRead:'read',vStarred:'starred'}[a]);
 });
@@ -1310,7 +1393,7 @@ function cardAction(a,it,card){
 /* toolbar buttons: order and on/off (Options > Interface), for the article toolbar (tb*) and the list toolbar (lb*).
    defs: key -> [element id, label]; keys in fixed have no on/off switch */
 const TBB={close:['tbclose','Close'],read:['tbread','Mark as read / unread'],star:['star','Star'],open:['open','Open in browser'],share:['share','Share'],lab:['lab','Labels']};
-const LBB={unread:['vu','Unread view'],read:['vr','Read view'],starred:['vs','Starred view'],space:['ver','Space and version'],
+const LBB={nav:['navb','Categories and feeds'],unread:['vu','Unread view'],read:['vr','Read view'],starred:['vs','Starred view'],space:['ver','Space and version'],
   search:['srch','Search and filter'],refresh:['top','Refresh'],options:['gear','Options']};
 const UPI='M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z',DNI='M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z',SPI='M18 9v4H6V9H4v6h16V9z';
 function barEditor(p,defs,bar,box,fixed,done){
@@ -1356,6 +1439,7 @@ function applyTb(){
 }
 applyTb();
 /* the Options button can't be turned off: it is the only way back to these settings */
+if(!opts.lbOrder.includes('nav'))opts.lbOrder.unshift('nav');   /* added in v119: first, like on a new install */
 barEditor('lb',LBB,$('#hd'),$('#olb'),['options']);
 $('#tbclose').onclick=()=>closeArticle();
 $('#gear').onclick=()=>{if(!location.hash.startsWith('#options'))sub('#options',1)};
@@ -1387,7 +1471,7 @@ async function wpost(path,params){
   }
 }
 const catName=id=>id.slice(LBL.length);
-function feedsChanged(){reorder=true;ftags=null;labels=null;ficons=null}
+function feedsChanged(){reorder=true;ftags=null;labels=null;ficons=null;if(nav){nav=null;showNav()}}
 async function loadFeeds(){
   const box=$('#flist');
   if(!fsubs.length)box.innerHTML='<p class="empty">Loading…</p>';

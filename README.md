@@ -13,6 +13,7 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 - More articles load automatically as you reach the end of the list.
 - Optional *mark as read while scrolling*, plus a button at the end of the list to mark everything seen and refresh.
 - Read marks are queued and synced in the background. When you come back to the app, it refreshes if you were at the top of the list ("No new articles" confirms it when nothing changed); otherwise it greys out articles read on another device and offers a tappable "N new articles" toast instead of reshuffling the list.
+- Navigation panel (☰ button): all articles, categories (with their feeds) and labels with their unread counts; tapping one shows only its articles, loaded from the server.
 - Search and filter: text search on loaded articles (accent and case insensitive), plus categories, individual feeds and labels.
 - Two-column layout on wide screens, with a resizable splitter.
 - Unread count in the page title (Vivaldi shows it as a tab badge) and on the installed app icon where the browser supports it (Windows, macOS, ChromeOS).
@@ -36,7 +37,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 - *Interface*: list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
 - *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).
 - *Gestures*: vibrations on or off, and the action of each gesture.
-- *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, 1 / 2 / 3 views, comma options.
+- *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, N categories and feeds, 1 / 2 / 3 views, comma options.
 - *Feeds*: add a feed (from its address or a website address), rename it, move it to another category, mark it as read, unsubscribe, open its articles directly in the browser (per device); rename or delete categories. Sharing a page or feed link to the installed app (Android share menu, Chrome only: Vivaldi does not register it) opens this form with the address filled in. Other feed settings stay in FreshRSS.
 - *Notifications*: push notifications for new unread articles, checked by the server every 5 minutes to 3 hours, even when the app is closed (Docker container only).
 - *Backup*: export the options to a JSON file and import them on another device or browser. With the Docker container, the options can also be saved on the server in two profiles, desktop and mobile (each device picks its profile), and loaded back on any device signed in with the same FreshRSS user. Notification settings stay on each device.
