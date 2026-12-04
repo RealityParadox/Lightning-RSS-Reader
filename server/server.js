@@ -112,10 +112,12 @@ function encrypt(keys, text) {
   const head = Buffer.alloc(21); salt.copy(head, 0); head.writeUInt32BE(4096, 16); head[20] = as.length;
   return Buffer.concat([head, as, body]);
 }
+/* Urgency high: Android delivers it at once, also in Doze (normal priority messages wait for a maintenance window,
+   sometimes for hours). Every push shows a notification (unless the app is on screen), as high priority requires */
 async function push(sub, msg) {
   const r = await fetch(sub.endpoint, {
     method: 'POST',
-    headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'normal', Authorization: vapidAuth(sub.endpoint) },
+    headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Authorization: vapidAuth(sub.endpoint) },
     body: encrypt(sub.keys, JSON.stringify(msg)),
   });
   return r.status;
@@ -146,8 +148,10 @@ async function check(endpoint, s) {
   /* counts accumulate until the app reports it was opened (/push/seen) */
   const acc = s.acc || { n: 0, titles: [] };
   s.acc = { n: acc.n + added.length, titles: [...titles, ...acc.titles].slice(0, 5) };
-  const n = s.acc.n;
-  const st = await push(s.sub, { title: `${n} new article${n > 1 ? 's' : ''}`, body: s.acc.titles.join('\n'), unread: ids.length });
+  /* n = new since the app was last opened; the title also gives the total unread, which is what the app will show */
+  const n = s.acc.n, u = ids.length >= 1000 ? '1000+' : String(ids.length);
+  const st = await push(s.sub, { title: `${n} new article${n > 1 ? 's' : ''} · ${u} unread`, body: s.acc.titles.join('\n'), unread: ids.length });
+  log('push:', n, 'new,', u, 'unread, push service', st);
   if (st == 404 || st == 410) { delete subs[endpoint]; log('subscription expired, removed'); }
   else if (st >= 400) log('push service returned', st);
 }
