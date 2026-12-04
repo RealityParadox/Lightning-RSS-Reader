@@ -39,6 +39,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 - *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, 1 / 2 / 3 views, comma options.
 - *Feeds*: add a feed (from its address or a website address), rename it, move it to another category, mark it as read, unsubscribe, open its articles directly in the browser (per device); rename or delete categories. Sharing a page or feed link to the installed app (Android share menu, Chrome only: Vivaldi does not register it) opens this form with the address filled in. Other feed settings stay in FreshRSS.
 - *Notifications*: push notifications for new unread articles, checked by the server every 5 minutes to 3 hours, even when the app is closed (Docker container only).
+- *Backup*: export the options to a JSON file and import them on another device or browser. With the Docker container, the options can also be saved on the server in two profiles, desktop and mobile (each device picks its profile), and loaded back on any device signed in with the same FreshRSS user. Notification settings stay on each device.
 - *Account*: the signed-in user and server, and sign out.
 
 ## Requirements
@@ -97,7 +98,7 @@ Copy `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png` and `icon-512.png`
 
 With the LinuxServer.io FreshRSS image, you can bind-mount a folder to `/app/www/p/reader`.
 
-Notifications are not available with this option.
+Notifications and the server backup of the options are not available with this option (exporting and importing a file still works).
 
 ### Deploying from a development machine
 
@@ -112,7 +113,7 @@ The version badge in the top bar shows which build a device has loaded: `vNN` (b
 
 - Search only covers articles already loaded in the list: the GReader API has no text search.
 - The login token is stored in the browser's `localStorage`.
-- Each device signs in separately; options are stored per browser.
+- Each device signs in separately; options are stored per browser (see *Backup* to copy them between devices).
 - Notifications go through the browser vendor's push service (Firebase Cloud Messaging for Chrome-based browsers). The message is end-to-end encrypted and only contains the number of new articles and up to five titles.
 - Article HTML is sanitized before display (scripts, iframes, forms, inline styles and event handlers are removed).
 

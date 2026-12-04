@@ -1,6 +1,7 @@
 // Lightning RSS Reader server. One process, zero dependencies:
 // - serves the app files (WWW_DIR)
 // - proxies /api/ to FreshRSS, so the browser sees the app and the API on the same origin (no CORS)
+// - options backup (/sync/): two option profiles (desktop, mobile) per FreshRSS user
 // - push notifier (/push/): periodically checks FreshRSS for new unread articles and sends Web Push notifications.
 //   Payload encryption (RFC 8291) and VAPID (RFC 8292) are done with node:crypto.
 'use strict';
@@ -211,10 +212,52 @@ async function pushApi(q, res) {
   } catch (e) { send(500, { error: e.message }); }
 }
 
+/* ---------- options backup ----------
+   GET /sync/opts -> { desktop: {opts, lw, saved}, mobile: {...} } for the FreshRSS user owning the token;
+   PUT /sync/opts/<desktop|mobile> with {opts, lw}. The token (same Authorization header as the API) is checked
+   against FreshRSS user-info, which also gives the user name; results are cached for a few minutes.
+   Stored in /data/options.json, keyed by a hash of the user name */
+const OPTS = DATA + '/options.json', PROFILES = ['desktop', 'mobile'], who = new Map();
+async function syncUser(q) {
+  const m = /^GoogleLogin auth=(\S+)$/.exec(q.headers.authorization || '');
+  if (!m) return null;
+  const c = who.get(m[1]);
+  if (c && c.until > Date.now()) return c.user;
+  const r = await fresh(m[1], 'user-info?output=json');
+  if (!r.ok) return null;
+  const name = (await r.json()).userName;
+  if (!name) return null;
+  const user = crypto.createHash('sha256').update(String(name)).digest('hex');
+  if (who.size > 100) who.clear();
+  who.set(m[1], { user, until: Date.now() + 10 * 60_000 });
+  return user;
+}
+async function syncApi(q, res) {
+  const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj || {})); };
+  try {
+    const p = q.url.split('?')[0].replace(/^\/sync/, ''), user = await syncUser(q);
+    if (!user) return send(401);
+    const all = readJson(OPTS, {});
+    if (q.method == 'GET' && p == '/opts') return send(200, all[user] || {});
+    const m = /^\/opts\/(\w+)$/.exec(p);
+    if (q.method == 'PUT' && m && PROFILES.includes(m[1])) {
+      const b = await readBody(q);
+      if (!b.opts || typeof b.opts != 'object' || Array.isArray(b.opts)) return send(400);
+      all[user] = { ...all[user], [m[1]]: { opts: b.opts, lw: +b.lw || undefined, saved: Date.now() } };
+      fs.mkdirSync(DATA, { recursive: true });
+      writeJson(OPTS, all);
+      log('options saved:', m[1], 'profile');
+      return send(200, all[user][m[1]]);
+    }
+    send(404);
+  } catch (e) { send(500, { error: e.message }); }
+}
+
 /* ---------- routing ---------- */
 http.createServer((q, res) => {
   if (q.url == '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
   if (q.url.startsWith('/api/')) return proxy(q, res);
   if (q.url.startsWith('/push/')) return pushApi(q, res);
+  if (q.url.startsWith('/sync/')) return syncApi(q, res);
   serveStatic(q, res);
 }).listen(PORT, () => log(`listening on ${PORT}, FreshRSS at ${UP}, notifications ${NOTIFY ? 'on' : 'off'}`));
