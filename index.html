@@ -301,6 +301,17 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 #hd>.vb{padding-left:min(10px,var(--p));padding-right:min(10px,var(--p))}
 #hd>#ver{min-width:0}
 @container (max-width:290px){#hd>#ver{font-size:0;margin:0}#hd>button svg{width:22px!important;height:22px!important}}
+/* usage statistics: consent popup and privacy policy (native dialogs, above everything) */
+dialog{width:calc(100% - 24px);max-width:520px;max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:calc(15px*var(--ifs,1));outline:0}
+dialog::backdrop{background:#0008}
+dialog h2{outline:0;margin:0 0 8px;font-size:calc(19px*var(--ifs,1))}
+dialog h3{margin:16px 0 4px;font-size:calc(15px*var(--ifs,1))}
+dialog p{margin:0 0 10px}
+dialog ul{margin:0 0 10px;padding-left:20px}
+dialog a,.lnk{color:var(--acc)}
+.lnk{padding:0;border:0;background:none;text-decoration:underline}
+dialog .frow{margin-top:16px}
+dialog .frow .btn{flex:1}
 #nsheet .npin{display:none}   /* wide screens only */
 /* wide screens: the panel can be pinned as a first column (html.navpin; --nx = its width, 0px when not shown) */
 @media (min-width:900px){
@@ -324,7 +335,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v125</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v126</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <div id="navsel" hidden><span></span><button type="button" id="navx" aria-label="Show all articles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
@@ -348,6 +359,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
       <a href="#options/feeds" data-c="feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg><span>Feeds<small>Add, edit and remove feeds</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/notifications" data-c="notifications"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>Notifications<small>New article alerts</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/backup" data-c="backup"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg><span>Backup<small>Save, export and import the options</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      <a href="#options/privacy" data-c="privacy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg><span>Privacy<small>Usage statistics, cookie policy</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/account" data-c="account"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span>Account<small>Server and sign out</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
     </nav>
     <div class="obody">
@@ -406,6 +418,10 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
         <input type="file" id="o-impf" accept=".json,application/json" hidden>
         <p class="onote">Loading or importing replaces all the options on this device and reloads the app. Notification settings are not included: they belong to each device.</p>
       </section>
+      <section data-c="privacy"><h2>Privacy</h2>
+        <label class="opt"><span><b>Share usage statistics</b><small>Tells the developer which features are used, through Google Analytics. Never your account, server, feeds, articles or searches. This device only.</small></span><input type="checkbox" class="tgl" id="o-stats"></label>
+        <div class="opt"><span><b>Privacy and cookie policy</b><small>What is sent, what is stored on this device.</small></span><button type="button" class="btn sec" data-policy>Read</button></div>
+      </section>
       <section data-c="account"><h2>Account</h2>
         <div class="opt"><span><b id="o-user">Signed in</b><small id="o-srv"></small></span></div>
         <div class="opt"><span><b>Sign out</b><small>Forget the login on this device and stop its notifications. Options are kept.</small></span><button type="button" id="o-out">Sign out</button></div>
@@ -420,6 +436,42 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <div class="pn"><b>Labels</b><div id="labs"></div><button id="close">Close</button></div>
 </div>
 <div id="toast"></div>
+<dialog id="consent" aria-labelledby="consent-t">
+  <h2 id="consent-t" tabindex="-1" autofocus>Share usage statistics?</h2>
+  <p>Help improve Lightning RSS Reader by letting the app tell its developer, through Google Analytics, which features and options are used.</p>
+  <p>Your account, server address, feeds, articles and searches are never sent. Nothing is sent unless you accept, and the app works the same if you refuse.</p>
+  <p>You can change your choice at any time in Options &gt; Privacy. <button type="button" class="lnk" data-policy>Privacy and cookie policy</button></p>
+  <div class="frow"><button type="button" class="btn" id="cno">Refuse</button><button type="button" class="btn" id="cyes">Accept</button></div>
+</dialog>
+<dialog id="policy" aria-labelledby="policy-t">
+  <h2 id="policy-t" tabindex="-1" autofocus>Privacy and cookie policy</h2>
+  <p>Lightning RSS Reader runs on your own server (or the one of the person who hosts it for you). The only data its developer can receive is the usage statistics below, and only if you accept them.</p>
+  <h3>What is sent if you accept</h3>
+  <ul>
+    <li>App opened, list refreshed, list marked as read and refreshed, view shown (unread, read, starred).</li>
+    <li>Search popup opened or used, without the text or the selection.</li>
+    <li>Navigation panel opened, shown or hidden, and the kind of entry picked (all, category, feed or label), without its name.</li>
+    <li>An article was opened or closed, starred, labelled, shared, opened in the browser, marked as read or unread, without saying which one.</li>
+    <li>Options pages opened, and options changed with their new value. For keyboard shortcuts, only whether the key is the default one; for "Open articles in the browser", only whether any feed uses it.</li>
+    <li>The app version, a random number identifying this browser, and the number and start time of your sessions.</li>
+  </ul>
+  <p>As with any web request, Google also receives your IP address, and your browser's type, system and language. Google Analytics uses them to estimate an approximate location and the kind of device; according to Google, it does not store IP addresses.</p>
+  <h3>What is never sent</h3>
+  <p>Your FreshRSS account, password or token, the address of your server, your feeds, categories and labels, the articles you see or act on, and your searches. No Google script is loaded in the app, and the statistics are not used for advertising.</p>
+  <h3>What is stored on this device</h3>
+  <p>The app sets no cookies. It uses the browser's local storage for:</p>
+  <ul>
+    <li>What it needs to work: login token, options, layout, read marks waiting to be synced.</li>
+    <li>Your choice about statistics.</li>
+    <li>Only if you accept: the random number (replaced after 13 months) and the session counter. They are deleted when you turn statistics off.</li>
+  </ul>
+  <h3>Who receives the statistics</h3>
+  <p>The developer of Lightning RSS Reader, who decides how they are used, and Google, which processes them and may do so outside your country, including in the United States. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. Detailed data is kept for 2 months, aggregated reports for longer.</p>
+  <h3>Your choice</h3>
+  <p>The statistics rely on your consent. Turn them on or off at any time in Options &gt; Privacy: sending stops at once. If what is sent changes, you will be asked again. In the European Union, you can ask for access to your data or its deletion, and complain to your data protection authority.</p>
+  <p>Questions and requests: <a href="https://github.com/RealityParadox/Lightning-RSS-Reader/issues" target="_blank" rel="noopener noreferrer">project page on GitHub</a> (public: do not post personal data there).</p>
+  <div class="frow"><button type="button" class="btn sec" id="pclose">Close</button></div>
+</dialog>
 <div id="gtip"></div>
 <div id="dsheet"><div class="bk"></div><div class="pn" id="dpn"></div></div>
 <div id="nsplit"></div>
@@ -453,7 +505,7 @@ const GESTURES=[
   ['gArtUp','art','Pull up at the end'],
 ];
 /* touches that must not start a list pull (popups, options, the article pane in wide mode) */
-const NOPULL='#sheet,#fsheet,#nsheet,#dsheet,#opts,#art,#login';
+const NOPULL='#sheet,#fsheet,#nsheet,#dsheet,#opts,#art,#login,dialog';
 const pending=new Set(JSON.parse(ls.pending||'[]'));
 const save=()=>ls.pending=JSON.stringify([...pending]);
 /* toast(text): short message; toast(text,action,ms): tappable message that runs action */
@@ -464,6 +516,52 @@ const toast=(t,act,ms)=>{
   toastAct=act||null;clearTimeout(toastT);toastT=setTimeout(hideToast,ms||2500);
 };
 $('#toast').onclick=()=>{const a=toastAct;if(a){hideToast();a()}};
+
+/* usage statistics (Google Analytics 4), only after the user accepted them (#consent popup or Options > Privacy).
+   No gtag.js: it would send the page address (the user's server) and outgoing links (articles), and could read the token.
+   Events go straight to GA's collect endpoint, with no referrer, no cookies and a fixed page address.
+   Never pass track() anything that comes from FreshRSS or is typed by the user: fixed words only.
+   GA: measurement id ('' = no statistics, no popup). STATV: raise it when more is collected, everyone is asked again
+   (and update the #policy text). ls.stats: {v,ok} + {id,t,sid,n,last} when accepted; not in opts, so never in a backup */
+const GA='G-WFJHB4EH0F',STATV=1;
+const statGet=()=>{try{const s=JSON.parse(ls.stats);return s&&s.v===STATV?s:null}catch{return null}};
+const statId=()=>[...crypto.getRandomValues(new Uint32Array(2))].join('.');
+let statN=0,statOld={},awayAt=Date.now();
+const statP=Math.floor(Math.random()*1e9);
+function statSet(ok){
+  ls.stats=JSON.stringify(ok?{v:STATV,ok,id:statId(),t:Date.now()}:{v:STATV,ok});
+  $('#o-stats').checked=ok;
+}
+/* one GET per event: a POST would carry the app's address in its Origin header, even without a referrer */
+function track(en,p={}){
+  const s=GA&&statGet(),now=Date.now();if(!s||!s.ok)return;
+  if(now-s.t>395*864e5){s.id=statId();s.t=now;s.n=0}   /* new random id after 13 months */
+  const first=!s.n,start=first||now-s.last>18e5;   /* new session after 30 minutes */
+  if(start){s.sid=Math.floor(now/1000);s.n=(s.n||0)+1}
+  s.last=now;ls.stats=JSON.stringify(s);
+  /* _et=1: counts as an active user, the time spent is not measured */
+  const u=new URLSearchParams({v:2,tid:GA,cid:s.id,sid:s.sid,sct:s.n,seg:1,npa:1,_p:statP,_s:++statN,_et:1,dl:'https://lightning-rss-reader.invalid/',dt:TITLE,en,'ep.app_version':$('#ver').textContent});
+  if(first)u.set('_fv',1);if(start)u.set('_ss',1);
+  for(const k in p)u.set('ep.'+k,p[k]);
+  fetch('https://region1.google-analytics.com/g/collect?'+u,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{});
+}
+/* options reported when changed: an explicit list, so that a new option is never sent by accident (opts.direct holds feed ids) */
+const STATOPT=['markScroll','vibrate','onBack','thumbs','thumbSize','iconSize','accent','order','feedIcons','excerpts','kb','uiSize','artSize','listBar','artBar','notify','notifyMin','navPin','holdMs',...GESTURES.flatMap(([k])=>k=='gCardLong'?[k]:[k,k+'H'])];
+function statOpts(){
+  const o={direct:opts.direct.length?'on':'off'};
+  for(const k of STATOPT)o[k]=opts[k]===true?'on':opts[k]===false?'off':String(opts[k]);
+  for(const [p,defs] of [['tb',TBB],['lb',LBB]]){
+    o[p+'Order']=opts[p+'Order'].filter(k=>defs[k]).join(',');
+    for(const k in defs)o[p+'_'+k]=opts[p+'Off'].includes(k)?'off':'on';
+  }
+  for(const a in KEYS)o['key_'+a]=!opts.keys[a]?'none':opts.keys[a]==KEYS[a][1]?'default':'custom';
+  return o;
+}
+function statDiff(){
+  const o=statOpts();
+  for(const k in o)if(o[k]!==statOld[k])track('option_change',{option_name:k,option_value:o[k]});
+  statOld=o;
+}
 
 async function api(url,o={}){
   o.headers={...o.headers,Authorization:'GoogleLogin auth='+auth};
@@ -520,10 +618,11 @@ function setBadge(n){
   if('setAppBadge' in navigator)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{});
 }
 /* leaving the app: flush the read marks */
-function away(){pushSeen();clearTimeout(timer);flush()}
+function away(){awayAt=Date.now();pushSeen();clearTimeout(timer);flush()}
 /* back in the app: sync + refresh if the list is empty, all read or scrolled to the top; otherwise (list scrolled or article open),
    "soft" sync: only grey out articles read elsewhere in the meantime, without touching the list or the scroll position */
 function back(){
+  if(Date.now()-awayAt>3e5)track('app_open',{open_type:'return'});   /* not for a quick look at another window */
   pushSeen();
   /* not in the options: the list isn't visible there, and a refresh (or the "new articles" toast) would close them */
   if(!auth||view!='unread'||opts.onBack=='off'||location.hash.startsWith('#options')||Date.now()-lastSync<=10000)return;
@@ -672,6 +771,7 @@ const itemUrl=it=>it&&it.canonical&&it.canonical[0]&&it.canonical[0].href;
 /* opening the original page marks the article read, whatever opened it (card gesture, feed opened in the browser, toolbar,
    title, key), also after it was set back to unread */
 function markOpened(it){
+  track('article_action',{action:'open'});
   const c=document.querySelector('#list article[data-id="'+it.id+'"]'),a=view=='unread'?c:null;
   if(has(it,READ)&&!(a&&!a.classList.contains('read')))return;
   setTag(it,READ,true);if(a)delete a.dataset.keep;
@@ -683,6 +783,7 @@ for(const t of ['click','auxclick'])$('#art').addEventListener(t,e=>{if(cur&&e.b
 $('#share').onclick=()=>shareItem(cur);
 async function shareItem(it){
   const u=itemUrl(it);if(!u)return;
+  track('article_action',{action:'share'});
   try{
     if(navigator.share)await navigator.share({title:it.title||'',url:u});
     else{await navigator.clipboard.writeText(u);toast('Link copied')}
@@ -694,6 +795,7 @@ function paintStar(it,t){
   if(a)a.classList.toggle('starred',has(it,STAR));
 }
 async function change(it,t,on,undo){
+  track('article_action',{action:t===STAR?(on?'star':'unstar'):on?'label_add':'label_remove'});
   setTag(it,t,on);updateTb();paintStar(it,t);
   if(!await tag(it.id,on?[t]:[],on?[]:[t])){setTag(it,t,!on);updateTb();paintStar(it,t);if(undo)undo();toast('Failed, try again')}
 }
@@ -702,6 +804,7 @@ $('#tbread').onclick=()=>cur&&readItem(cur);
 async function openSheet(it,top){
   $('#sheet').classList.toggle('top',!!top);
   if(!it)return;
+  track('article_action',{action:'labels'});
   $('#sheet .pn>b').textContent='Labels · '+(it.title||'');
   await loadLabels();
   const box=$('#labs');box.textContent='';
@@ -722,11 +825,13 @@ function route(){
   const o=location.hash.startsWith('#options');
   $('#opts').classList.toggle('on',o);
   if(o){routeOpts();return}
+  optCat=null;
   $('#dsheet').classList.remove('on');   /* the feed dialog belongs to the options */
   if(reorder){reorder=false;refresh(false)}
   const m=location.hash.match(/^#a\/(\d+)$/),v=$('#art');
-  if(!m||!items[m[1]]){if(v.classList.contains('on'))savedTop=v.scrollTop;v.classList.remove('on');$('#sheet').classList.remove('on');selectCard(null);if(wide()){v.firstElementChild.textContent='';lastId=null;cur=null}return}
+  if(!m||!items[m[1]]){if(v.classList.contains('on')){savedTop=v.scrollTop;track('article_action',{action:'close'})}v.classList.remove('on');$('#sheet').classList.remove('on');selectCard(null);if(wide()){v.firstElementChild.textContent='';lastId=null;cur=null}return}
   const it=items[m[1]],c=v.firstElementChild;kbLast=+m[1];
+  if(it.id!==lastId||!v.classList.contains('on'))track('article_open');
   if(it.id===lastId){v.classList.add('on');v.scrollTop=savedTop;updateTb();selectCard(m[1]);return}
   lastId=it.id;cur=it;selectCard(m[1]);
   c.textContent='';
@@ -788,7 +893,7 @@ async function softSync(){
     }
     /* new articles on the server (ids newer than the newest unread id at the last refresh): offer a refresh instead of changing the list */
     const fresh=knownMax?refs.filter(n=>n>knownMax).length:0;
-    if(fresh)toast(fresh+' new article'+(fresh>1?'s':'')+' · Tap to refresh',refreshSoon,8000);
+    if(fresh)toast(fresh+' new article'+(fresh>1?'s':'')+' · Tap to refresh',()=>{track('refresh');refreshSoon()},8000);
   }catch(e){}
   busy=false;HTML.classList.remove('loading');showMore();navSoon();
 }
@@ -801,7 +906,7 @@ const VIEWS={
 };
 function setView(v){
   if(v==view){toTop();return}
-  view=v;
+  view=v;track('view_change',{view_name:v});
   for(const k in VIEWS)$('#'+VIEWS[k][0]).classList.toggle('on',k==v);
   refreshSoon();
 }
@@ -894,7 +999,7 @@ async function refresh(mark=true,auto=false){
 }
 /* a refresh the user asked for must not be lost because a sync is running: wait for it */
 function refreshSoon(){if(busy)setTimeout(refreshSoon,200);else refresh(false)}
-$('#sync').onclick=()=>{buzz();refresh()};$('#top').onclick=()=>refresh(false);
+$('#sync').onclick=()=>{buzz();listAction('markRefresh')};$('#top').onclick=()=>listAction('refresh');
 /* tapping the toolbar (outside its buttons) scrolls the list back to the top */
 $('#hd').addEventListener('click',e=>{if(!e.target.closest('#top,.vb,#srch,#gear,#navb'))toTop()});
 
@@ -1000,6 +1105,7 @@ function readItem(it){const c=document.querySelector('#list article[data-id="'+i
 async function toggleRead(a){
   const it=items[+a.dataset.i];if(!it)return;
   const id=it.id,wasRead=view=='unread'?a.classList.contains('read'):has(it,READ);
+  track('article_action',{action:wasRead?'unread':'read'});
   setTag(it,READ,!wasRead);if(it===cur)updateTb();
   if(!wasRead){delete a.dataset.keep;markRead(id,view=='unread'?a:null);toast('Marked as read');return}
   /* back to unread: kept out of the mark-as-read-on-scroll, until the next refresh */
@@ -1120,6 +1226,7 @@ function syncCat(row){
   c.checked=n==fs.length;c.indeterminate=n>0&&n<fs.length;
 }
 async function openFilter(){
+  track('search',{search_action:'open'});
   $('#fq').value=filt.q;
   await loadAllTags();
   const box=$('#flabs');box.textContent='';
@@ -1148,6 +1255,7 @@ async function openFilter(){
 }
 const closeFilter=()=>$('#fsheet').classList.remove('on');
 function confirmFilter(){
+  track('search',{search_action:'apply'});
   /* fully checked category -> filter on the category; otherwise on the checked feeds */
   const on=[...document.querySelectorAll('#flabs input:checked')];
   const full=new Set(on.filter(c=>c.dataset.id).map(c=>c.dataset.id));
@@ -1211,10 +1319,10 @@ const navPinned=()=>wide()&&!!opts.navPin&&!opts.navHide;
 /* pinned: keep the counts up to date after each sync and each batch of read marks */
 const navSoon=()=>{if(navPinned()&&auth&&!document.hidden){clearTimeout(navT);navT=setTimeout(loadNav,500)}};
 function navButton(){
-  if(wide()&&opts.navPin){opts.navHide=!opts.navHide;saveOpts();applyPin()}
+  if(wide()&&opts.navPin){opts.navHide=!opts.navHide;track('nav_panel',{nav_action:opts.navHide?'hide':'show'});saveOpts();applyPin()}
   else openNav();
 }
-function openNav(){openCat();drawNav();$('#nsheet').classList.add('on');return loadNav()}
+function openNav(){track('nav_panel',{nav_action:'open'});openCat();drawNav();$('#nsheet').classList.add('on');return loadNav()}
 async function loadNav(){
   const [,u]=await Promise.all([loadAllTags(),api(R+'unread-count?output=json').then(r=>r.json()).catch(()=>null),loadIcons()]);
   if(u){ncounts={};for(const c of u.unreadcounts||[])ncounts[c.id]=+c.count}
@@ -1234,6 +1342,7 @@ async function nextNav(){
 const closeNav=()=>$('#nsheet').classList.remove('on');
 function showNav(){$('#navsel').hidden=!nav;$('#navsel span').textContent=nav?nav.name:'';$('#navb').classList.toggle('on',!!nav);if(navPinned()){openCat();drawNav()}}
 function pickNav(n){
+  track('nav_panel',{nav_action:!n?'pick_all':n.id.startsWith('feed/')?'pick_feed':ftags&&ftags.tags.includes(n.id)?'pick_label':'pick_category'});
   closeNav();
   nav=n;filt.tags=[];filt.feeds=[];$('#srch').classList.toggle('on',filtOn());showNav();
   refreshSoon();
@@ -1247,7 +1356,7 @@ let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav',
   gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev',
   holdMs:500,gCardRightH:'none',gCardLeftH:'none',gListUpH:'none',gListDownH:'none',gArtUpH:'none',gArtDownH:'none',gArtLeftH:'none',gArtRightH:'none'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
-const saveOpts=()=>{ls.opts=JSON.stringify(opts)};
+const saveOpts=()=>{ls.opts=JSON.stringify(opts);statDiff()};
 /* haptic feedback (option); Chrome ignores it until the first tap after a reload, and in the phone's silent mode */
 const buzz=(p=20)=>{if(opts.vibrate&&navigator.vibrate){try{navigator.vibrate(p)}catch{}}};
 $('#o-scroll').checked=opts.markScroll;
@@ -1432,7 +1541,7 @@ function kbStep(dir){
 }
 addEventListener('keydown',e=>{
   if(!opts.kb||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!HTML.classList.contains('ready'))return;
-  const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+  const t=e.target;if(t.closest&&t.closest('dialog,input,textarea,select,[contenteditable]'))return;
   if(location.hash.startsWith('#options')||$('#dsheet').classList.contains('on'))return;   /* the options have their own Esc */
   if(e.key=='Escape'&&($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on')||$('#nsheet').classList.contains('on'))){$('#sheet').classList.remove('on');closeFilter();closeNav();return}
   if($('#sheet').classList.contains('on')||$('#fsheet').classList.contains('on')||$('#nsheet').classList.contains('on'))return;
@@ -1451,7 +1560,10 @@ addEventListener('keydown',e=>{
   else if(a=='options')$('#gear').click();
   else setView({vUnread:'unread',vRead:'read',vStarred:'starred'}[a]);
 });
-function listAction(a){if(a=='refresh')refresh(false);else if(a=='markRefresh')refresh(true)}
+function listAction(a){
+  if(a=='refresh'){track('refresh');refresh(false)}
+  else if(a=='markRefresh'){track('mark_read_refresh');refresh(true)}
+}
 function artAction(a){
   if(a=='close')return closeArticle();
   if(!cur)return;
@@ -1529,9 +1641,12 @@ barEditor('lb',LBB,$('#hd'),$('#olb'),['options']);
 $('#tbclose').onclick=()=>closeArticle();
 $('#gear').onclick=()=>{if(!location.hash.startsWith('#options'))sub('#options',1)};
 /* options categories: #options = category list on phones (first category on wide screens), #options/<cat> = one category */
-const OCATS={interface:'Interface',behaviour:'Behaviour',gestures:'Gestures',keyboard:'Keyboard',feeds:'Feeds',notifications:'Notifications',backup:'Backup',account:'Account'};
+const OCATS={interface:'Interface',behaviour:'Behaviour',gestures:'Gestures',keyboard:'Keyboard',feeds:'Feeds',notifications:'Notifications',backup:'Backup',privacy:'Privacy',account:'Account'};
+let optCat=null;   /* options page shown, for the statistics */
+if(!GA){delete OCATS.privacy;$('#ocats a[data-c=privacy]').remove()}
 function routeOpts(){
   const m=location.hash.match(/^#options(?:\/(\w+))?$/),c=m&&OCATS[m[1]]?m[1]:'',w=wide(),shown=c||(w?'interface':'');
+  if(optCat!==shown){optCat=shown;track('options_open',{options_page:shown||'menu'})}
   $('#ocats').hidden=!w&&!!c;
   $('#opts .obody').hidden=!shown;
   document.querySelectorAll('#opts section').forEach(s=>s.hidden=s.dataset.c!=shown);
@@ -1756,7 +1871,7 @@ document.querySelectorAll('#ocats a').forEach(a=>a.onclick=e=>{
   if(wide()){history.replaceState(history.state,'',h);route()}else sub(h,2);
 });
 $('#oback').onclick=()=>history.back();
-addEventListener('keydown',e=>{if(e.key=='Escape'&&location.hash.startsWith('#options'))history.back()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&location.hash.startsWith('#options')&&!document.querySelector('dialog[open]'))history.back()});
 
 /* pull down at the start of an article: back to the list (progress bar at the top + vibration at the threshold) */
 const closeArticle=()=>{if(wide()){history.replaceState(null,'',location.pathname);route()}else history.back()};
@@ -1898,6 +2013,15 @@ function takeShared(){
   sub('#options/feeds',1);$('#faddu').focus();
   toast('Choose a category and tap Add',null,5000);
 }
+/* usage statistics: current choice, or the popup if none was made yet (first launch, or first version with statistics).
+   Closing it without choosing (Esc) sends nothing and asks again at the next start */
+statOld=statOpts();
+document.querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>$('#policy').showModal());
+$('#pclose').onclick=()=>$('#policy').close();
+$('#o-stats').onchange=e=>statSet(e.target.checked);
+$('#cno').onclick=()=>{statSet(false);$('#consent').close()};
+$('#cyes').onclick=()=>{statSet(true);$('#consent').close();track('app_open',{open_type:'start'})};
+if(GA){const s=statGet();if(s){$('#o-stats').checked=s.ok;track('app_open',{open_type:'start'})}else $('#consent').showModal()}
 if(auth){refresh(false,true).then(takeShared);pushSync()}else showLogin();
 </script>
 </body>

@@ -41,6 +41,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 - *Feeds*: add a feed (from its address or a website address), rename it, move it to another category, mark it as read, unsubscribe, open its articles directly in the browser (per device); rename or delete categories. Sharing a page or feed link to the installed app (Android share menu, Chrome only: Vivaldi does not register it) opens this form with the address filled in. Other feed settings stay in FreshRSS.
 - *Notifications*: push notifications for new unread articles, checked by the server every 5 minutes to 3 hours, even when the app is closed (Docker container only).
 - *Backup*: export the options to a JSON file and import them on another device or browser. With the Docker container, the options can also be saved on the server in two profiles, desktop and mobile (each device picks its profile), and loaded back on any device signed in with the same FreshRSS user. Notification settings stay on each device.
+- *Privacy*: share usage statistics or not, and the privacy and cookie policy (see [Usage statistics](#usage-statistics)).
 - *Account*: the signed-in user and server, and sign out.
 
 ## Requirements
@@ -109,6 +110,16 @@ Notifications and the server backup of the options are not available with this o
 2. Create `.env` locally (it is copied too), then run `./deploy.sh`.
 
 The version badge in the top bar shows which build a device has loaded: `vNN` (build number) for local builds, `vX.Y.Z` or `vX.Y.Z+NN` (release, plus the build number after it) for the published images.
+
+## Usage statistics
+
+On first launch, the app asks whether it may send usage statistics to its developer through Google Analytics. **Nothing is sent unless you accept**, the app works the same if you refuse, and the choice can be changed at any time in *Options → Privacy* (per device).
+
+- Sent: which features are used (app opened, refresh, views, search popup, navigation panel, article actions, options pages and option changes), the app version, a random number identifying the browser and a session counter. Like any web request, it also exposes your IP address and browser type to Google.
+- Never sent: your FreshRSS account or token, the address of your server, your feeds, categories and labels, the articles you read or act on, your searches.
+- No Google script is loaded and no cookie is set: the app sends each event itself (`track()` in `index.html`).
+
+The full policy is in the app. To remove the statistics and the popup from your own build, set `GA=''` in `index.html`.
 
 ## Notes and limitations
 
