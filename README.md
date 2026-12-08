@@ -13,7 +13,7 @@ No build step, no framework, no dependencies: `index.html` holds all the HTML, C
 - More articles load automatically as you reach the end of the list.
 - Optional *mark as read while scrolling*, plus a button at the end of the list to mark everything seen and refresh.
 - Read marks are queued and synced in the background. When you come back to the app, it refreshes if you were at the top of the list ("No new articles" confirms it when nothing changed); otherwise it greys out articles read on another device and offers a tappable "N new articles" toast instead of reshuffling the list.
-- Navigation panel (☰ button): all articles, categories (with their feeds) and labels with their unread counts; tapping one shows only its articles, loaded from the server. Once it is all read, refreshing moves on to the next feed, category or label with unread articles.
+- Navigation panel (☰ button): all articles, categories (with their feeds) and labels with their unread counts; tapping one shows only its articles, loaded from the server. Once it is all read, refreshing moves on to the next feed, category or label with unread articles. On wide screens, the pin button keeps the panel open as a resizable column next to the list.
 - Search and filter: text search on loaded articles (accent and case insensitive), plus categories, individual feeds and labels.
 - Two-column layout on wide screens, with a resizable splitter.
 - Unread count in the page title (Vivaldi shows it as a tab badge) and on the installed app icon where the browser supports it (Windows, macOS, ChromeOS).

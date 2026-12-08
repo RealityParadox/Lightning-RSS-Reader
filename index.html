@@ -226,17 +226,17 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 /* popups opened from a toolbar placed at the top are shown at the top */
 #sheet.top .pn,#fsheet.top .pn{top:0;bottom:auto;border-radius:0 0 16px 16px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px}
 #left{display:contents}
-#split{display:none}
+#split,#nsplit{display:none}
 @media (min-width:900px){
   html,body{height:100%;overflow:hidden}
   body{display:block;min-height:0}
-  #left{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--lw,420px);overflow-y:auto;background:var(--bg)}
+  #left{display:flex;flex-direction:column;position:fixed;left:var(--nx,0px);top:0;bottom:0;width:var(--lw,420px);overflow-y:auto;background:var(--bg)}
   #left>*{flex:none}
-  #split{display:block;position:fixed;top:0;bottom:0;left:calc(var(--lw,420px) - 4px);width:8px;cursor:col-resize;z-index:8}
-  #split:hover,#split.drag{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+  #split{display:block;position:fixed;top:0;bottom:0;left:calc(var(--nx,0px) + var(--lw,420px) - 4px);width:8px;cursor:col-resize;z-index:8;touch-action:none}
+  #split:hover,#split.drag,#nsplit:hover,#nsplit.drag{background:color-mix(in srgb,var(--acc) 35%,transparent)}
   /* before the first load (login form shown), the fixed list column would cover the form */
   html:not(.ready) #left,html:not(.ready) #split,html:not(.ready) #art{display:none}
-  #art,#art.on{display:flex;flex-direction:column;position:fixed;left:var(--lw,420px);right:0;top:0;bottom:0;z-index:1;border-left:1px solid var(--line)}
+  #art,#art.on{display:flex;flex-direction:column;position:fixed;left:calc(var(--nx,0px) + var(--lw,420px));right:0;top:0;bottom:0;z-index:1;border-left:1px solid var(--line)}
   #art .in{flex:1;width:100%;max-width:none;padding:24px 36px 80px}
   #art .in:empty::before{content:'Select an article from the list.';display:block;margin-top:30vh;text-align:center;color:var(--dim);font:calc(16px*var(--afs,1)) system-ui,sans-serif}
   #art:not(.on) #tb{display:none}
@@ -292,6 +292,29 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 #navsel svg{width:20px;height:20px}
 #navb.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:10px}
 #srch.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:10px}
+#nsheet .ntop .nit{padding-left:16px}
+#nsheet .nfeeds .nit,#nsheet .pn>.nit{width:100%}
+/* narrow list: the toolbar buttons' side padding shrinks by what is missing (icons, gaps and version take 176px*--ics + 60px;
+   7 buttons = 14 sides); narrower still, smaller icons and no version text. The toolbar is never wider than the list */
+#hd{container-type:inline-size;--p:max(1px,(100cqw - 176px*var(--ics,1) - 60px)/14)}
+#hd>.ic{padding-left:min(8px,var(--p));padding-right:min(8px,var(--p))}
+#hd>.vb{padding-left:min(10px,var(--p));padding-right:min(10px,var(--p))}
+#hd>#ver{min-width:0}
+@container (max-width:290px){#hd>#ver{font-size:0;margin:0}#hd>button svg{width:22px!important;height:22px!important}}
+#nsheet .npin{display:none}   /* wide screens only */
+/* wide screens: the panel can be pinned as a first column (html.navpin; --nx = its width, 0px when not shown) */
+@media (min-width:900px){
+  #nsheet .npin{display:flex;flex:none;padding:8px;margin-right:8px;border:0;border-radius:10px;background:none;color:var(--dim);cursor:pointer}
+  #nsheet .npin svg{width:20px;height:20px;transform:rotate(45deg)}
+  html.navpin #nsheet .npin{color:var(--acc)}
+  html.navpin #nsheet .npin svg{transform:none}
+  #nsheet .nit,#nsheet .nexp{cursor:pointer}
+  html.navpin #nsheet{display:block;right:auto;width:var(--nx);z-index:1}
+  html.navpin #nsheet .bk{display:none}
+  html.navpin #nsheet .pn{width:100%;box-shadow:none;border-right:1px solid var(--line)}
+  html.navpin #nsplit{display:block;position:fixed;top:0;bottom:0;left:calc(var(--nx) - 4px);width:8px;cursor:col-resize;z-index:8;touch-action:none}
+  html:not(.ready) #nsheet,html:not(.ready) #nsplit{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -301,7 +324,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v122</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v124</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <div id="navsel" hidden><span></span><button type="button" id="navx" aria-label="Show all articles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
@@ -399,6 +422,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 <div id="toast"></div>
 <div id="gtip"></div>
 <div id="dsheet"><div class="bk"></div><div class="pn" id="dpn"></div></div>
+<div id="nsplit"></div>
 <div id="nsheet"><div class="bk"></div><nav class="pn" id="nlist" aria-label="Categories and feeds"></nav></div>
 <div id="fsheet"><div class="bk"></div>
   <div class="pn"><b>Search and filter</b>
@@ -466,7 +490,7 @@ async function flush(){
     if(!tok)tok=(await(await api(R+'token')).text()).trim();
     const b=new URLSearchParams({T:tok,a:READ});ids.forEach(i=>b.append('i',i));
     await api(R+'edit-tag',{method:'POST',body:b});
-    ids.forEach(i=>pending.delete(i));save();
+    ids.forEach(i=>pending.delete(i));save();navSoon();
   }catch{tok=''}
 }
 function markRead(id,el){
@@ -756,7 +780,7 @@ async function softSync(){
     const fresh=knownMax?refs.filter(n=>n>knownMax).length:0;
     if(fresh)toast(fresh+' new article'+(fresh>1?'s':'')+' · Tap to refresh',refreshSoon,8000);
   }catch(e){}
-  busy=false;HTML.classList.remove('loading');showMore();
+  busy=false;HTML.classList.remove('loading');showMore();navSoon();
 }
 
 /* the three views: unread (default), read, starred */
@@ -856,7 +880,7 @@ async function refresh(mark=true,auto=false){
     else if(auto&&v=='unread'&&!rawItems.some(i=>!seenIds.has(i.id)))toast('No new articles');
     seenStale=true;
   }catch(e){if(e.message!='auth')toast('Sync failed')}
-  busy=false;HTML.classList.remove('loading');$('#sync').disabled=false;
+  busy=false;HTML.classList.remove('loading');$('#sync').disabled=false;navSoon();
 }
 /* a refresh the user asked for must not be lost because a sync is running: wait for it */
 function refreshSoon(){if(busy)setTimeout(refreshSoon,200);else refresh(false)}
@@ -974,7 +998,7 @@ async function toggleRead(a){
   if(pending.delete(id)){save();return}   /* the read mark had not reached the server yet */
   try{
     if(!tok)tok=(await(await api(R+'token')).text()).trim();
-    await api(R+'edit-tag',{method:'POST',body:new URLSearchParams({T:tok,r:READ,i:id})});
+    await api(R+'edit-tag',{method:'POST',body:new URLSearchParams({T:tok,r:READ,i:id})});navSoon();
   }catch(e){tok='';if(e.message!='auth')toast('Sync failed')}
 }
 
@@ -1128,17 +1152,23 @@ $('#fq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();co
 
 /* navigation panel (list toolbar button): All articles, categories (feeds hidden behind a chevron), labels, with
    server-side unread counts. Picking one drops the filter popup's categories / feeds (the search text stays) and reloads */
-const navOpen=new Set();let ncounts={};
+const navOpen=new Set();let ncounts={},navKey=[],navT=0;
+const PIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>';
+const ncount=id=>{const c=ncounts[id||'user/-/state/com.google/reading-list'];return c?(c>=1000?'1000+':c):''};
 function navItem(id,name,icon){
   const b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('span');
   b.type='button';b.className='nit'+((nav?nav.id:null)===id?' on':'');t.className='t';t.textContent=name;n.className='n';
-  const c=ncounts[id||'user/-/state/com.google/reading-list'];n.textContent=c?(c>=1000?'1000+':c):'';
+  b.dataset.id=id||'';n.textContent=ncount(id);
   if(icon&&opts.feedIcons){const im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();im.src=icon;b.append(im)}
   b.append(t,n);b.onclick=()=>pickNav(id?{id,name}:null);return b;
 }
 function renderNav(){
   const box=$('#nlist'),top=box.scrollTop;box.textContent='';
-  box.append(navItem(null,'All articles'));
+  const all=document.createElement('div'),pin=document.createElement('button');
+  all.className='nrow ntop';pin.type='button';pin.className='npin';pin.innerHTML=PIN;pin.title=opts.navPin?'Unpin':'Pin next to the list';pin.setAttribute('aria-label',pin.title);
+  pin.onclick=()=>{opts.navPin=!opts.navPin;opts.navHide=false;saveOpts();closeNav();renderNav();applyPin()};
+  all.append(navItem(null,'All articles'),pin);box.append(all);
+  navKey=[ftags,ficons,opts.feedIcons];
   if(!ftags){const p=document.createElement('div');p.className='nh';p.textContent='Loading…';box.append(p);return}
   for(const [title,ids] of [['Categories',ftags.folders],['Labels',ftags.tags]]){
     if(!ids.length)continue;
@@ -1147,7 +1177,7 @@ function renderNav(){
       const it=navItem(id,id.slice(LBL.length)),feeds=title=='Categories'&&ftags.feeds[id]||[];
       if(title!='Categories'){box.append(it);return}
       const row=document.createElement('div'),exp=document.createElement('button'),sub=document.createElement('div');
-      row.className='nrow';exp.type='button';exp.className='nexp';exp.innerHTML=CHEV;exp.setAttribute('aria-label','Show feeds');
+      row.className='nrow';row.dataset.cat=id;exp.type='button';exp.className='nexp';exp.innerHTML=CHEV;exp.setAttribute('aria-label','Show feeds');
       exp.style.visibility=feeds.length?'':'hidden';
       sub.className='nfeeds';sub.hidden=!navOpen.has(id);row.classList.toggle('open',!sub.hidden);
       feeds.forEach(f=>sub.append(navItem(f.id,f.title,ficons&&ficons[f.id])));
@@ -1157,14 +1187,28 @@ function renderNav(){
   }
   box.scrollTop=top;
 }
-async function openNav(){
-  /* the category of the feed shown starts open */
-  if(nav&&ftags)for(const c in ftags.feeds)if(ftags.feeds[c].some(f=>f.id==nav.id))navOpen.add(c);
-  renderNav();$('#nsheet').classList.add('on');
+/* counts, selection and open categories; updated in place when the entries are the same, so that a background update of
+   the pinned panel never replaces a button being clicked */
+function drawNav(){
+  if(!ftags||[ftags,ficons,opts.feedIcons].some((x,i)=>x!==navKey[i])){renderNav();return}
+  document.querySelectorAll('#nlist .nit').forEach(b=>{b.classList.toggle('on',b.dataset.id==(nav?nav.id:''));b.querySelector('.n').textContent=ncount(b.dataset.id)});
+  document.querySelectorAll('#nlist [data-cat]').forEach(r=>{const o=navOpen.has(r.dataset.cat);r.classList.toggle('open',o);r.nextElementSibling.hidden=!o});
+}
+/* the category of the feed shown is open */
+const openCat=()=>{if(nav&&ftags)for(const c in ftags.feeds)if(ftags.feeds[c].some(f=>f.id==nav.id))navOpen.add(c)};
+/* pinned panel (wide screens): opts.navPin, hidden / shown again with the toolbar button (opts.navHide) */
+const navPinned=()=>wide()&&!!opts.navPin&&!opts.navHide;
+/* pinned: keep the counts up to date after each sync and each batch of read marks */
+const navSoon=()=>{if(navPinned()&&auth&&!document.hidden){clearTimeout(navT);navT=setTimeout(loadNav,500)}};
+function navButton(){
+  if(wide()&&opts.navPin){opts.navHide=!opts.navHide;saveOpts();applyPin()}
+  else openNav();
+}
+function openNav(){openCat();drawNav();$('#nsheet').classList.add('on');return loadNav()}
+async function loadNav(){
   const [,u]=await Promise.all([loadAllTags(),api(R+'unread-count?output=json').then(r=>r.json()).catch(()=>null),loadIcons()]);
   if(u){ncounts={};for(const c of u.unreadcounts||[])ncounts[c.id]=+c.count}
-  if(nav&&ftags)for(const c in ftags.feeds)if(ftags.feeds[c].some(f=>f.id==nav.id))navOpen.add(c);
-  if($('#nsheet').classList.contains('on'))renderNav();
+  if(navPinned()||$('#nsheet').classList.contains('on'))drawNav();
 }
 /* next entry of the same kind (feed, category or label) after the current one, in the panel's order and wrapping
    around, that has unread articles on the server; null if there is none (the selection then stays) */
@@ -1178,18 +1222,18 @@ async function nextNav(){
   return null;
 }
 const closeNav=()=>$('#nsheet').classList.remove('on');
-function showNav(){$('#navsel').hidden=!nav;$('#navsel span').textContent=nav?nav.name:'';$('#navb').classList.toggle('on',!!nav)}
+function showNav(){$('#navsel').hidden=!nav;$('#navsel span').textContent=nav?nav.name:'';$('#navb').classList.toggle('on',!!nav);if(navPinned()){openCat();drawNav()}}
 function pickNav(n){
   closeNav();
   nav=n;filt.tags=[];filt.feeds=[];$('#srch').classList.toggle('on',filtOn());showNav();
   refreshSoon();
 }
-$('#navb').onclick=openNav;
+$('#navb').onclick=navButton;
 $('#nsheet .bk').onclick=closeNav;
 $('#navx').onclick=()=>pickNav(null);
 
 /* options (stored in the browser) */
-let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav','unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,
+let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav','unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,navPin:false,navHide:false,navW:260,
   gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev',
   holdMs:500,gCardRightH:'none',gCardLeftH:'none',gListUpH:'none',gListDownH:'none',gArtUpH:'none',gArtDownH:'none',gArtLeftH:'none',gArtRightH:'none'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
@@ -1393,7 +1437,7 @@ addEventListener('keydown',e=>{
   else if(['open','star','labels','share','close'].includes(a))artAction(a);
   else if(a=='refresh'||a=='markRefresh')listAction(a);
   else if(a=='search'){if(phoneArt)closeArticle();$('#srch').click()}
-  else if(a=='nav'){if(phoneArt)closeArticle();openNav()}
+  else if(a=='nav'){if(phoneArt)closeArticle();navButton()}
   else if(a=='options')$('#gear').click();
   else setView({vUnread:'unread',vRead:'read',vStarred:'starred'}[a]);
 });
@@ -1794,18 +1838,30 @@ function selectCard(i){
   document.querySelectorAll('#list article.sel').forEach(a=>a.classList.remove('sel'));
   if(i!=null){const a=document.querySelector('#list article[data-i="'+i+'"]');if(a)a.classList.add('sel')}
 }
-function setLw(w){w=Math.max(260,Math.min(innerWidth-360,w));HTML.style.setProperty('--lw',w+'px');return w}
-setLw(+ls.lw||420);
-const split=$('#split');
-split.addEventListener('pointerdown',e=>{e.preventDefault();split.setPointerCapture(e.pointerId);split.classList.add('drag')});
-split.addEventListener('pointermove',e=>{if(split.classList.contains('drag'))ls.lw=setLw(e.clientX)});
-const endDrag=()=>split.classList.remove('drag');
-split.addEventListener('pointerup',endDrag);split.addEventListener('pointercancel',endDrag);
-split.addEventListener('dblclick',()=>{ls.lw=setLw(420)});
+/* width taken by the pinned navigation panel; it leaves at least 260px for the list and 360px for the article */
+const navX=()=>navPinned()?Math.round(Math.max(180,Math.min(innerWidth-620,480,+opts.navW||260))):0;
+function applyPin(){
+  const on=navPinned();
+  HTML.classList.toggle('navpin',on);HTML.style.setProperty('--nx',navX()+'px');
+  setLw(+ls.lw||420);navSoon();
+}
+function setLw(w){w=Math.max(260,Math.min(innerWidth-navX()-360,w));HTML.style.setProperty('--lw',w+'px');return w}
+applyPin();
+/* draggable column edges: move(x) while dragging, double-click resets */
+function splitter(el,move,reset){
+  const end=()=>{if(el.classList.contains('drag')){el.classList.remove('drag');saveOpts()}};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+  el.addEventListener('pointermove',e=>{if(el.classList.contains('drag'))move(e.clientX)});
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('dblclick',reset);
+}
+splitter($('#split'),x=>{ls.lw=setLw(x-navX())},()=>{ls.lw=setLw(420)});
+const setNavW=w=>{opts.navW=w;opts.navW=navX();applyPin()};
+splitter($('#nsplit'),setNavW,()=>{setNavW(260);saveOpts()});
 function applyMode(){
   makeIO();
   document.querySelectorAll('#list article').forEach(a=>io.observe(a));
-  setLw(+ls.lw||420);
+  closeNav();applyPin();
   fitSpacer();route();
 }
 mq.addEventListener('change',applyMode);
@@ -1819,7 +1875,7 @@ function fitSpacer(){
   const sp=$('#sp');sp.style.height='0';
   if(items.length&&opts.markScroll)sp.style.height=Math.max(0,vh()-40-$('#end').offsetHeight)+'px';
 }
-addEventListener('resize',()=>{setLw(+ls.lw||420);fitSpacer()});
+addEventListener('resize',()=>{applyPin();fitSpacer()});
 
 makeIO();
 /* shared to the app (manifest share_target, GET ./?title=&text=&url=): Android often puts the link in text.
