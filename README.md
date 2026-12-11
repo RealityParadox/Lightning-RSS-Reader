@@ -78,7 +78,7 @@ To build the image yourself instead, clone this repository, copy `.env.example` 
 | `VAPID_SUBJECT` | `mailto:admin@example.com` | Contact address sent to push services |
 | `PORT` | `3000` | Port inside the container |
 
-The container keeps its VAPID keys and the push subscriptions in `/data` (`./data` with the compose file). Subscriptions include the FreshRSS API token of each subscribed device, so keep that folder private. It must be writable by the container user (uid 1000 by default, configurable with `user:` in the compose file).
+The container keeps its VAPID keys and the push subscriptions in `/data` (`./data` with the compose file). Subscriptions include the FreshRSS API token of each subscribed device, so keep that folder private. Give each container its own data folder: if two share one, only one of them sends notifications. It must be writable by the container user (uid 1000 by default, configurable with `user:` in the compose file).
 
 #### Unraid
 

@@ -5,7 +5,7 @@
 // - push notifier (/push/): periodically checks FreshRSS for new unread articles and sends Web Push notifications.
 //   Payload encryption (RFC 8291) and VAPID (RFC 8292) are done with node:crypto.
 'use strict';
-const http = require('node:http'), https = require('node:https'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
+const http = require('node:http'), https = require('node:https'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 
 const env = process.env;
 const UP = (env.FRESHRSS_URL || env.FRESHRSS_UPSTREAM || '').replace(/\/+$/, '');
@@ -71,7 +71,23 @@ function proxy(q, res) {
 /* ---------- push notifier ---------- */
 const readJson = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } };
 const writeJson = (f, v) => { fs.writeFileSync(f + '.tmp', JSON.stringify(v), { mode: 0o600 }); fs.renameSync(f + '.tmp', f); };
-let vapid, vapidKey, subs = {};
+let vapid, vapidKey, subs = {}, active = false;
+/* one notifier per data folder: two containers sharing it (e.g. a second install pointing to the same appdata folder)
+   overwrote each other's subscriptions and sent every notification twice. The instance holding a fresh lock
+   (its hostname = container id, refreshed every minute) runs; another one leaves notifications alone and takes over
+   (reloading the subscriptions) once the lock is stale */
+const LOCK = DATA + '/notifier.lock', ME = os.hostname();
+let warned = false;
+function lockOk() {
+  const l = readJson(LOCK, null), now = Date.now();
+  if (l && l.host != ME && now - l.t < 3 * TICK) {
+    if (active || !warned) log(`another instance (${l.host}) uses ${DATA}: notifications paused here. Give each container its own data folder`);
+    active = false; warned = true; return false;
+  }
+  if (!active) { if (warned) { subs = readJson(SUBS, {}); log('taking over the notifications'); } active = true; warned = false; }
+  writeJson(LOCK, { host: ME, t: now });
+  return true;
+}
 const SUBS = DATA + '/subscriptions.json';
 const save = () => writeJson(SUBS, subs);
 
@@ -87,9 +103,13 @@ if (NOTIFY) {
   }
   vapidKey = crypto.createPrivateKey({ key: vapid.jwk, format: 'jwk' });
   /* subscriptions, keyed by push endpoint:
-     { sub:{endpoint,keys}, auth, interval (min), next (ms), max (newest article id seen), acc:{n,titles}, bad } */
+     { sub:{endpoint,keys}, auth, interval (min), next (ms), max (newest article id seen),
+       seen (newest article id when the app was last opened), bad } */
   subs = readJson(SUBS, {});
+  lockOk();
   setInterval(tick, TICK);
+  /* docker stop: release the data folder at once, so a recreated container (update) takes over without waiting */
+  process.on('SIGTERM', () => { try { if (active) fs.unlinkSync(LOCK); } catch {} process.exit(0); });
 }
 
 function vapidAuth(endpoint) {
@@ -118,7 +138,9 @@ function encrypt(keys, text) {
 async function push(sub, msg) {
   const r = await fetch(sub.endpoint, {
     method: 'POST',
-    headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Authorization: vapidAuth(sub.endpoint) },
+    /* Topic: the push service keeps only the latest message not delivered yet (browser closed, device offline), instead of
+     delivering a whole night of pushes at once when the browser starts (dozens of notifications in a burst crashed Vivaldi) */
+    headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Topic: 'unread', Authorization: vapidAuth(sub.endpoint) },
     body: encrypt(sub.keys, JSON.stringify(msg)),
   });
   return r.status;
@@ -137,8 +159,12 @@ async function check(endpoint, s) {
   const prev = s.max ? BigInt(s.max) : null;
   if (prev == null || max > prev) s.max = String(max);
   if (prev == null) return;
-  const added = ids.filter(i => idNum(i) > prev).sort((a, b) => (idNum(b) > idNum(a) ? 1 : -1));
-  if (!added.length) return;
+  if (!ids.some(i => idNum(i) > prev)) return;
+  /* new = still unread and newer than what the app showed when last opened: never more than the unread articles
+     (counting additions since then included articles read elsewhere, and grew to hundreds overnight) */
+  if (!s.seen) s.seen = String(prev);
+  const seen = BigInt(s.seen), added = ids.filter(i => idNum(i) > seen).sort((a, b) => (idNum(b) > idNum(a) ? 1 : -1));
+  delete s.acc;
 
   let titles = [];
   try {
@@ -146,12 +172,9 @@ async function check(endpoint, s) {
     const c = await fresh(s.auth, 'stream/items/contents?output=json', q);
     if (c.ok) titles = ((await c.json()).items || []).map(it => ((it.origin && it.origin.title) ? it.origin.title + ': ' : '') + (it.title || '')).map(t => t.slice(0, 140));
   } catch {}
-  /* counts accumulate until the app reports it was opened (/push/seen) */
-  const acc = s.acc || { n: 0, titles: [] };
-  s.acc = { n: acc.n + added.length, titles: [...titles, ...acc.titles].slice(0, 5) };
   /* n = new since the app was last opened; the title also gives the total unread, which is what the app will show */
-  const n = s.acc.n, u = ids.length >= 1000 ? '1000+' : String(ids.length);
-  const st = await push(s.sub, { title: `${n} new article${n > 1 ? 's' : ''} · ${u} unread`, body: s.acc.titles.join('\n'), unread: ids.length });
+  const n = added.length, u = ids.length >= 1000 ? '1000+' : String(ids.length);
+  const st = await push(s.sub, { title: `${n} new article${n > 1 ? 's' : ''} · ${u} unread`, body: titles.join('\n'), unread: ids.length });
   log('push:', n, 'new,', u, 'unread, push service', st);
   if (st == 404 || st == 410) { delete subs[endpoint]; log('subscription expired, removed'); }
   else if (st >= 400) log('push service returned', st);
@@ -159,7 +182,7 @@ async function check(endpoint, s) {
 
 let running = false;
 async function tick() {
-  if (running) return;
+  if (running || !lockOk()) return;
   running = true;
   try {
     const now = Date.now();
@@ -187,6 +210,7 @@ async function pushApi(q, res) {
     const p = q.url.split('?')[0].replace(/^\/push/, '');
     if (q.method == 'GET' && p == '/key') return send(200, { key: vapid.pub });
     if (q.method != 'POST') return send(404);
+    if (!active) return send(503, { error: 'another instance handles the notifications' });
     const b = await readBody(q);
     if (p == '/subscribe') {
       const { sub, auth, interval } = b;
@@ -207,7 +231,7 @@ async function pushApi(q, res) {
       return send(200);
     }
     if (p == '/unsubscribe') { if (subs[b.endpoint]) { delete subs[b.endpoint]; save(); log('subscription removed'); } return send(200); }
-    if (p == '/seen') { const s = subs[b.endpoint]; if (s && s.acc) { s.acc = null; save(); } return send(200); }
+    if (p == '/seen') { const s = subs[b.endpoint]; if (s && s.max && s.seen != s.max) { s.seen = s.max; save(); } return send(200); }
     send(404);
   } catch (e) { send(500, { error: e.message }); }
 }
