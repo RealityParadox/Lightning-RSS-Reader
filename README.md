@@ -34,7 +34,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 **Swipe and hold**: every gesture except the long press can have a second action. Keep your finger still past the threshold: after a moment (0.5 s by default, adjustable) a double vibration and a label confirm the second action, and releasing runs it. Set it in the "Then hold" row under each gesture (nothing by default).
 
 **Options**, grouped in categories:
-- *Interface*: theme (system, light, dark or sepia); list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
+- *Interface*: theme (system, light, dark or sepia); font of the interface and of articles (system, serif, monospace or OpenDyslexic, for dyslexic readers); list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
 - *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).
 - *Gestures*: vibrations on or off, and the action of each gesture.
 - *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, N categories and feeds, 1 / 2 / 3 views, comma options.
@@ -96,7 +96,7 @@ Updates: *Check for updates*, then *Update*, in the Docker tab. Turn on *Autosta
 
 ### Option 2: inside FreshRSS
 
-Copy `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png` and `icon-512.png` into a folder under FreshRSS's public `p/` directory, for example `p/reader/`, and open `https://your-freshrss/reader/`.
+Copy `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png`, `icon-512.png` and the `fonts` folder into a folder under FreshRSS's public `p/` directory, for example `p/reader/`, and open `https://your-freshrss/reader/`.
 
 With the LinuxServer.io FreshRSS image, you can bind-mount a folder to `/app/www/p/reader`.
 
@@ -131,4 +131,4 @@ The full policy is in the app. To remove the statistics and the popup from your 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled [OpenDyslexic](https://opendyslexic.org) font (`fonts/`) is under the [SIL Open Font License](fonts/OFL.txt).

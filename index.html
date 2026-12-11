@@ -13,13 +13,18 @@ try{const t=JSON.parse(localStorage.opts||'{}').theme;if(t=='sepia')document.doc
 <style>
 :root{--bg:#eef1f4;--card:#fff;--ink:#14202b;--dim:#6b7a88;--acc:var(--acl,#0b7285);--line:#d9e0e6}
 :root{color-scheme:light}
+/* fonts (options): --uif = interface, --arf = article content; OpenDyslexic is bundled (fonts/, SIL OFL) and only
+   downloaded when used */
+@font-face{font-family:OpenDyslexic;src:url(fonts/opendyslexic-regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(fonts/opendyslexic-bold.woff2) format('woff2');font-weight:bold;font-display:swap}
+@font-face{font-family:OpenDyslexic;src:url(fonts/opendyslexic-italic.woff2) format('woff2');font-style:italic;font-display:swap}
 /* dark theme: html.dark, from the theme option (system follows prefers-color-scheme) */
 /* sepia: warm paper tones, light accent variants */
 html.sepia{--bg:#f1e7d0;--card:#faf3e3;--ink:#4a3b2c;--dim:#86735d;--line:#e2d4b5}
 html.dark{color-scheme:dark;--bg:#0f1419;--card:#171e26;--ink:#e6edf3;--dim:#8b9aa8;--acc:var(--acd,#4cc9d8);--line:#26303a}
 *{box-sizing:border-box}
 html{overscroll-behavior-y:contain}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--ifs,1))/1.5 system-ui,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--ifs,1))/1.5 var(--uif,system-ui,sans-serif)}
 #hd{position:sticky;top:0;z-index:5;height:var(--bar,48px);display:flex;align-items:center;gap:4px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 .vb{position:relative;background:none;border:0;padding:6px 10px;border-radius:10px;color:var(--dim)}
 .vb svg{display:block;width:24px;height:24px}
@@ -89,14 +94,14 @@ body{display:flex;flex-direction:column;min-height:100%}
 #bar{position:fixed;left:0;bottom:0;height:5px;transition:height .12s;width:0;background:var(--acc);z-index:20}
 #art{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;overscroll-behavior-y:contain;display:none}
 #art.on{display:block}
-#art .in{max-width:680px;margin:0 auto;padding:18px 18px 80px;font:calc(19px*var(--afs,1))/1.65 system-ui,sans-serif}
-#art h1{font:700 calc(26px*var(--afs,1))/1.25 system-ui,sans-serif;margin:8px 0}
-#art .meta{font:calc(14px*var(--afs,1)) system-ui,sans-serif;color:var(--dim);margin-bottom:20px}
+#art .in{max-width:680px;margin:0 auto;padding:18px 18px 80px;font:calc(19px*var(--afs,1))/1.65 var(--arf,system-ui,sans-serif)}
+#art h1{font:700 calc(26px*var(--afs,1))/1.25 var(--arf,system-ui,sans-serif);margin:8px 0}
+#art .meta{font:calc(14px*var(--afs,1)) var(--arf,system-ui,sans-serif);color:var(--dim);margin-bottom:20px}
 #art img,#art video{max-width:100%;height:auto}
 #art a{color:var(--acc)}
 #art h1 a{color:inherit;text-decoration:none}
 #art pre{overflow:auto}
-#art .hint{font:calc(14px*var(--afs,1)) system-ui,sans-serif;color:var(--dim);text-align:center;margin:40px 0 0}
+#art .hint{font:calc(14px*var(--afs,1)) var(--arf,system-ui,sans-serif);color:var(--dim);text-align:center;margin:40px 0 0}
 #art .in *{position:static!important;float:none!important;max-width:100%;box-sizing:border-box}   /* border-box: padding can't push past 100% */
 /* nothing in an article may make it wider than the screen: long words and URLs wrap, media scale down, and as a
    last resort the pane never scrolls sideways (wide tables and code blocks scroll inside themselves instead) */
@@ -132,13 +137,13 @@ html.tbt.notb #art .in{padding-top:calc(18px + env(safe-area-inset-top,0px))}
 #fsheet label{display:flex;gap:12px;align-items:center;padding:12px 4px;font-size:calc(17px*var(--ifs,1))}
 #sheet input{width:22px;height:22px}
 #fsheet input{width:22px;height:22px}
-#sheet .pn>button{margin-top:8px;padding:12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(16px*var(--ifs,1)) system-ui,sans-serif}
-#fsheet .pn>button{margin-top:8px;padding:12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(16px*var(--ifs,1)) system-ui,sans-serif}
+#sheet .pn>button{margin-top:8px;padding:12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(16px*var(--ifs,1)) var(--uif,system-ui,sans-serif)}
+#fsheet .pn>button{margin-top:8px;padding:12px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(16px*var(--ifs,1)) var(--uif,system-ui,sans-serif)}
 #login{width:100%;max-width:340px;margin:20vh auto;padding:20px;display:none;flex-direction:column;gap:10px}
 #login input{padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 /* feeds manager (Options > Feeds) and its dialog */
 .fld{padding:10px 12px;font:inherit;font-size:calc(15px*var(--ifs,1));border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
-.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(15px*var(--ifs,1)) system-ui,sans-serif}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:700 calc(15px*var(--ifs,1)) var(--uif,system-ui,sans-serif)}
 .btn.sec{background:none;border:1px solid var(--line);color:var(--ink);font-weight:600}
 .btn.danger{background:none;border:1px solid var(--line);color:#d33}
 .btn:disabled{opacity:.5}
@@ -201,6 +206,9 @@ html.loading #top svg{animation:spin 1s linear infinite}
 }
 .opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .opt b{display:block;font-size:calc(16px*var(--ifs,1))}
+/* preview of the article font, at the article text size */
+#o-arfs+.opt{border-top:1px solid var(--line)}
+#o-arfs{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--card);font:calc(19px*var(--afs,1))/1.65 var(--arf,system-ui,sans-serif)}
 .opt.wrap{flex-wrap:wrap}.opt.wrap>span{flex:1 1 200px}   /* the control goes below the text when there is no room */
 .opt small{display:block;color:var(--dim);margin-top:2px;line-height:1.35}
 .okey{flex:none;min-width:64px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 calc(14px*var(--ifs,1)) ui-monospace,monospace}
@@ -245,7 +253,7 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   html:not(.ready) #left,html:not(.ready) #split,html:not(.ready) #art{display:none}
   #art,#art.on{display:flex;flex-direction:column;position:fixed;left:calc(var(--nx,0px) + var(--lw,420px));right:0;top:0;bottom:0;z-index:1;border-left:1px solid var(--line)}
   #art .in{flex:1;width:100%;max-width:none;padding:24px 36px 80px}
-  #art .in:empty::before{content:'Select an article from the list.';display:block;margin-top:30vh;text-align:center;color:var(--dim);font:calc(16px*var(--afs,1)) system-ui,sans-serif}
+  #art .in:empty::before{content:'Select an article from the list.';display:block;margin-top:30vh;text-align:center;color:var(--dim);font:calc(16px*var(--afs,1)) var(--arf,system-ui,sans-serif)}
   #art:not(.on) #tb{display:none}
   #tb{position:sticky;left:auto;right:auto;bottom:0}
   #art .hint{display:none}
@@ -257,10 +265,10 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
   #fsheet .pn{max-width:520px;width:100%;left:50%;right:auto;transform:translateX(-50%)}
 }
 
-#fsheet #fq{width:100%;height:auto;padding:12px;font:calc(16px*var(--ifs,1)) system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
-#fsheet .fh{margin:10px 0 0;font:700 calc(12px*var(--ifs,1)) system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+#fsheet #fq{width:100%;height:auto;padding:12px;font:calc(16px*var(--ifs,1)) var(--uif,system-ui,sans-serif);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
+#fsheet .fh{margin:10px 0 0;font:700 calc(12px*var(--ifs,1)) var(--uif,system-ui,sans-serif);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
 #fsheet .row{display:flex;gap:10px;margin-top:10px}
-#fsheet #fclear{flex:0 0 auto;padding:12px 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 calc(16px*var(--ifs,1)) system-ui,sans-serif}
+#fsheet #fclear{flex:0 0 auto;padding:12px 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:600 calc(16px*var(--ifs,1)) var(--uif,system-ui,sans-serif)}
 #fsheet #fgo{flex:1;display:flex;justify-content:center;padding:12px;border:0;border-radius:8px;background:var(--acc);color:var(--bg)}
 #fsheet #fgo svg{display:block;width:26px;height:26px}
 /* filter popup: taller, smaller text; only the category list scrolls, the field and buttons stay visible */
@@ -281,19 +289,19 @@ html.tbt #art .in{padding-top:calc(18px + var(--bar,48px) + env(safe-area-inset-
 #nsheet.on{display:block}
 #nsheet .bk{position:absolute;inset:0;background:#0008}
 #nsheet .pn{position:absolute;left:0;top:0;bottom:0;width:min(340px,85vw);overflow-y:auto;overscroll-behavior:contain;background:var(--card);padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 0 24px #0006}
-#nsheet .nh{padding:16px 16px 4px;font:700 calc(12px*var(--ifs,1)) system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+#nsheet .nh{padding:16px 16px 4px;font:700 calc(12px*var(--ifs,1)) var(--uif,system-ui,sans-serif);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
 #nsheet .nrow{display:flex;align-items:center}
 #nsheet .nexp{flex:none;width:40px;align-self:stretch;margin-left:4px;border:0;background:none;color:var(--dim);display:flex;align-items:center;justify-content:center}
 #nsheet .nexp svg{width:22px;height:22px;transition:transform .15s}
 #nsheet .nrow.open .nexp svg{transform:rotate(90deg)}
-#nsheet .nit{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 16px;border:0;background:none;color:var(--ink);font:calc(15px*var(--ifs,1)) system-ui,sans-serif;text-align:left}
+#nsheet .nit{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 16px;border:0;background:none;color:var(--ink);font:calc(15px*var(--ifs,1)) var(--uif,system-ui,sans-serif);text-align:left}
 #nsheet .nrow .nit{padding-left:4px}
 #nsheet .nfeeds .nit{padding-left:44px;font-size:calc(14px*var(--ifs,1))}
 #nsheet .nit .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nsheet .nit .n{flex:none;color:var(--dim);font-size:calc(13px*var(--ifs,1))}
 #nsheet .nit img{flex:none;width:16px;height:16px;border-radius:3px}
 #nsheet .nit.on{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 12%,transparent)}
-#navsel{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--line);color:var(--acc);font:600 calc(14px*var(--ifs,1)) system-ui,sans-serif}
+#navsel{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--line);color:var(--acc);font:600 calc(14px*var(--ifs,1)) var(--uif,system-ui,sans-serif)}
 #navsel span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #navsel button{flex:none;display:flex;padding:6px;border:0;background:none;color:var(--dim)}
 #navsel svg{width:20px;height:20px}
@@ -342,7 +350,7 @@ dialog .frow .btn{flex:1}
   <input id="p" type="password" placeholder="API password" autocomplete="current-password">
   <button>Sign in</button>
 </form>
-<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v129</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="left"><header id="hd" hidden><button class="ic" id="navb" aria-label="Categories and feeds"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button><button id="vu" class="vb on" aria-label="Unread"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span id="count" hidden></span></button><button id="vr" class="vb" aria-label="Read"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg></button><button id="vs" class="vb" aria-label="Starred"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button><small id="ver">v133</small><button class="ic" id="srch" aria-label="Search and filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><button class="ic" id="top" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button><button class="ic" id="gear" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <div id="navsel" hidden><span></span><button type="button" id="navx" aria-label="Show all articles"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
 <main id="list" hidden></main>
 <p id="more" hidden>Loading more…</p>
@@ -359,7 +367,7 @@ dialog .frow .btn{flex:1}
 <div id="opts"><div class="obar"><button class="ic" id="oback" aria-label="Back"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><b id="otitle">Options</b></div>
   <div class="olay">
     <nav id="ocats">
-      <a href="#options/interface" data-c="interface"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Interface<small>Toolbar positions</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+      <a href="#options/interface" data-c="interface"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Interface<small>Theme, fonts, list and toolbars</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/behaviour" data-c="behaviour"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg><span>Behaviour<small>Marking as read, refreshing</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/gestures" data-c="gestures"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span>Gestures<small>Pull and swipe actions</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
       <a href="#options/keyboard" data-c="keyboard"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg><span>Keyboard<small>Shortcuts for a physical keyboard</small></span><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
@@ -371,17 +379,20 @@ dialog .frow .btn{flex:1}
     </nav>
     <div class="obody">
       <section data-c="interface"><h2>Interface</h2>
-        <div class="opt"><span><b>List toolbar</b><small>Position of the bar with the views, search, refresh and options.</small></span><div class="seg" data-o="listBar"><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
-        <div class="opt"><span><b>Article toolbar</b><small>Position of the bar with star, open, share and labels.</small></span><div class="seg" data-o="artBar"><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
         <div class="opt wrap"><span><b>Theme</b><small>System follows the device's light or dark mode.</small></span><div class="seg" data-o="theme"><button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="sepia">Sepia</button></div></div>
+        <div class="opt" style="border:0;padding-bottom:8px"><span><b>Accent color</b><small>Icons, buttons and highlights.</small></span></div>
+        <div id="oacc"></div>
+        <div class="opt"><span><b>Interface font</b><small>List, popups and options.</small></span><select id="o-uif"></select></div>
         <div class="opt"><span><b>Interface text size</b><small>List, popups and options.</small></span><select id="o-ifs"><option value="0.9">Small</option><option value="1">Default</option><option value="1.15">Large</option><option value="1.3">Larger</option><option value="1.5">Largest</option></select></div>
+        <div class="opt"><span><b>Article font</b><small>Text of the opened article.</small></span><select id="o-arf"></select></div>
         <div class="opt"><span><b>Article text size</b><small>Text of the opened article.</small></span><select id="o-afs"><option value="0.9">Small</option><option value="1">Default</option><option value="1.15">Large</option><option value="1.3">Larger</option><option value="1.5">Largest</option></select></div>
+        <p id="o-arfs" aria-hidden="true">Sample article text. The quick brown fox jumps over the lazy dog.</p>
         <label class="opt"><span><b>Thumbnails</b><small>Show the article picture in the list.</small></span><input type="checkbox" class="tgl" id="o-th"></label>
         <div class="opt" id="o-thsrow"><span><b>Thumbnail size</b></span><select id="o-ths"><option value="72">Small</option><option value="96">Default</option><option value="128">Large</option></select></div>
         <label class="opt"><span><b>Feed icons</b><small>Show the feed's icon before its name, in the list and in articles.</small></span><input type="checkbox" class="tgl" id="o-fi"></label>
         <label class="opt"><span><b>Excerpts</b><small>Show the start of the article in the list.</small></span><input type="checkbox" class="tgl" id="o-ex"></label>
-        <div class="opt" style="border:0;padding-bottom:8px"><span><b>Accent color</b><small>Icons, buttons and highlights.</small></span></div>
-        <div id="oacc"></div>
+        <div class="opt"><span><b>List toolbar</b><small>Position of the bar with the views, search, refresh and options.</small></span><div class="seg" data-o="listBar"><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
+        <div class="opt"><span><b>Article toolbar</b><small>Position of the bar with star, open, share and labels.</small></span><div class="seg" data-o="artBar"><button data-v="top">Top</button><button data-v="bottom">Bottom</button></div></div>
         <div class="opt"><span><b>Toolbar icons</b><small>Size of the icons and height of both toolbars.</small></span><div class="seg" data-o="iconSize"><button data-v="s">Small</button><button data-v="m">Default</button><button data-v="l">Large</button></div></div>
         <div class="opt"><span><b>List toolbar buttons</b><small>Turn buttons on or off and change their order. The space separates the left and right buttons and shows the version.</small></span></div>
         <div id="olb"></div>
@@ -554,7 +565,7 @@ function track(en,p={}){
   fetch('https://region1.google-analytics.com/g/collect?'+u,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{});
 }
 /* options reported when changed: an explicit list, so that a new option is never sent by accident (opts.direct holds feed ids) */
-const STATOPT=['theme','markScroll','vibrate','onBack','thumbs','thumbSize','iconSize','accent','order','feedIcons','excerpts','kb','uiSize','artSize','listBar','artBar','notify','notifyMin','navPin','holdMs',...GESTURES.flatMap(([k])=>k=='gCardLong'?[k]:[k,k+'H'])];
+const STATOPT=['theme','uiFont','artFont','markScroll','vibrate','onBack','thumbs','thumbSize','iconSize','accent','order','feedIcons','excerpts','kb','uiSize','artSize','listBar','artBar','notify','notifyMin','navPin','holdMs',...GESTURES.flatMap(([k])=>k=='gCardLong'?[k]:[k,k+'H'])];
 function statOpts(){
   const o={direct:opts.direct.length?'on':'off'};
   for(const k of STATOPT)o[k]=opts[k]===true?'on':opts[k]===false?'off':String(opts[k]);
@@ -1360,7 +1371,7 @@ $('#nsheet .bk').onclick=closeNav;
 $('#navx').onclick=()=>pickNav(null);
 
 /* options (stored in the browser) */
-let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav','unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',theme:'system',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,navPin:false,navHide:false,navW:260,
+let opts={tbOrder:['close','star','open','share','lab'],tbOff:[],lbOrder:['nav','unread','read','starred','space','search','refresh','options'],lbOff:[],markScroll:true,vibrate:true,onBack:'refresh',thumbs:true,thumbSize:96,iconSize:'m',accent:'teal',theme:'system',uiFont:'system',artFont:'system',order:'new',direct:[],feedIcons:true,excerpts:true,kb:true,keys:{},uiSize:1,artSize:1,listBar:'top',artBar:'bottom',notify:false,notifyMin:10,navPin:false,navHide:false,navW:260,
   gCardRight:'star',gCardLeft:'labels',gCardLong:'read',gListUp:'markRefresh',gListDown:'refresh',gArtUp:'close',gArtDown:'close',gArtLeft:'next',gArtRight:'prev',
   holdMs:500,gCardRightH:'none',gCardLeftH:'none',gListUpH:'none',gListDownH:'none',gArtUpH:'none',gArtDownH:'none',gArtLeftH:'none',gArtRightH:'none'};
 try{opts={...opts,...JSON.parse(ls.opts||'{}')}}catch{}
@@ -1437,6 +1448,9 @@ for(const [k,[l,c1,c2]] of Object.entries(ACC)){
   $('#oacc').append(b);
 }
 const darkMq=matchMedia('(prefers-color-scheme:dark)');
+/* fonts (options): name -> [label, CSS font-family]; System is the device's UI font */
+const FONTS={system:['System','system-ui,sans-serif'],serif:['Serif','ui-serif,Georgia,"Noto Serif","DejaVu Serif",serif'],
+  mono:['Monospace','ui-monospace,"Cascadia Mono","DejaVu Sans Mono",Menlo,monospace'],dyslexic:['OpenDyslexic','OpenDyslexic,system-ui,sans-serif']};
 function applyBars(){
   const c=document.documentElement.classList;
   /* theme: the class drives the colors; the browser bar (theme-color) follows the background */
@@ -1446,12 +1460,18 @@ function applyBars(){
   c.toggle('hdb',opts.listBar=='bottom');c.toggle('tbt',opts.artBar=='top');
   c.toggle('noth',!opts.thumbs);c.toggle('noex',!opts.excerpts);c.toggle('nofi',!opts.feedIcons);
   /* text sizes (options): CSS font sizes are multiplied by --ifs (interface) or --afs (article) */
-  const st=document.documentElement.style;st.setProperty('--ifs',opts.uiSize);st.setProperty('--afs',opts.artSize);
+  const st=document.documentElement.style;st.setProperty('--ifs',opts.uiSize);
+  st.setProperty('--uif',(FONTS[opts.uiFont]||FONTS.system)[1]);st.setProperty('--arf',(FONTS[opts.artFont]||FONTS.system)[1]);st.setProperty('--afs',opts.artSize);
   st.setProperty('--th',opts.thumbSize+'px');
   const ac=ACC[opts.accent]||ACC.teal;st.setProperty('--acl',ac[1]);st.setProperty('--acd',ac[2]);
   document.querySelectorAll('#oacc button').forEach(b=>b.classList.toggle('on',b.dataset.v==opts.accent));
   const bs=BAR[opts.iconSize]||BAR.m;st.setProperty('--bar',bs[0]+'px');st.setProperty('--ics',bs[1]);$('#o-thsrow').hidden=!opts.thumbs;
   document.querySelectorAll('.seg[data-o]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==opts[s.dataset.o])));
+}
+for(const [id,k] of [['#o-uif','uiFont'],['#o-arf','artFont']]){
+  const sel=$(id);for(const [v,[l]] of Object.entries(FONTS))sel.append(new Option(l,v));
+  if(!FONTS[opts[k]])opts[k]='system';
+  sel.value=opts[k];sel.onchange=()=>{opts[k]=sel.value;saveOpts();applyBars();fitSpacer()};
 }
 $('#o-ifs').value=opts.uiSize;$('#o-afs').value=opts.artSize;
 $('#o-ifs').onchange=e=>{opts.uiSize=+e.target.value;saveOpts();applyBars();fitSpacer()};

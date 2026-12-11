@@ -16,6 +16,7 @@ on:
       - sw.js
       - app.webmanifest
       - icon-*.png
+      - fonts/**
       - .github/workflows/docker.yml
   workflow_dispatch:
 
