@@ -34,7 +34,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 **Swipe and hold**: every gesture except the long press can have a second action. Keep your finger still past the threshold: after a moment (0.5 s by default, adjustable) a double vibration and a label confirm the second action, and releasing runs it. Set it in the "Then hold" row under each gesture (nothing by default).
 
 **Options**, grouped in categories:
-- *Interface*: theme (system, light, dark or sepia); font of the interface and of articles (system, serif, monospace or OpenDyslexic, for dyslexic readers); list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
+- *Interface*: theme (system, light, dark or sepia); font of the interface and of articles (system, serif, monospace or OpenDyslexic, for dyslexic readers); list toolbar and article toolbar at the top or bottom; text size of the interface and of articles; toolbar icon size; accent color; thumbnails (and their size), feed icons and excerpts shown or hidden; embedded videos shown or replaced by a link; list toolbar and article toolbar buttons turned on or off and reordered (the article toolbar has an optional read / unread button) (including where the space between left and right buttons goes).
 - *Behaviour*: mark as read while scrolling; list order (newest or oldest first); what to do when returning to the app (refresh, only check for read and new articles, or nothing).
 - *Gestures*: vibrations on or off, and the action of each gesture.
 - *Keyboard*: shortcuts for a physical keyboard, all customisable: J / K next and previous article, Space open in the browser, M read / unread, S star, L labels, Shift+S share, Esc close, R refresh, Shift+A mark all as read, / search, N categories and feeds, 1 / 2 / 3 views, comma options.
@@ -127,7 +127,7 @@ The full policy is in the app. To remove the statistics and the popup from your 
 - The login token is stored in the browser's `localStorage`.
 - Each device signs in separately; options are stored per browser (see *Backup* to copy them between devices).
 - Notifications go through the browser vendor's push service (Firebase Cloud Messaging for Chrome-based browsers). The message is end-to-end encrypted and only contains the number of new articles and up to five titles.
-- Article HTML is sanitized before display (scripts, iframes, forms, inline styles and event handlers are removed).
+- Article HTML is sanitized before display (scripts, forms, inline styles and event handlers are removed). Embedded videos and players (iframes) are kept when they load over https, sandboxed so they cannot reach the app; YouTube videos use its no-cookie domain.
 
 ## License
 
