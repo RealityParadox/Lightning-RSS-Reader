@@ -5,7 +5,8 @@
 // - push notifier (/push/): periodically checks FreshRSS for new unread articles and sends Web Push notifications.
 //   Payload encryption (RFC 8291) and VAPID (RFC 8292) are done with node:crypto.
 'use strict';
-const http = require('node:http'), https = require('node:https'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+const http = require('node:http'), https = require('node:https'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'),
+  net = require('node:net'), dns = require('node:dns'), { pipeline } = require('node:stream');
 
 const env = process.env;
 const UP = (env.FRESHRSS_URL || env.FRESHRSS_UPSTREAM || '').replace(/\/+$/, '');
@@ -29,10 +30,23 @@ const MIME = {
   '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.png': 'image/png',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
 };
+/* Content-Security-Policy of the page: only its own inline scripts run (their hashes are computed from the file), so a script
+   slipped into an article is refused by the browser even if the app's cleanup missed it. Articles load images, media and
+   https players from anywhere; google-analytics: usage statistics, if accepted */
+let cspTag, csp;
+function pageCsp(f, etag) {
+  if (cspTag == etag) return csp;
+  const hashes = [...fs.readFileSync(f, 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
+  csp = ["default-src 'self'", `script-src 'self' ${hashes.join(' ')}`, "style-src 'self' 'unsafe-inline'", 'img-src * data: blob:', 'media-src * data: blob:',
+    'frame-src https:', "connect-src 'self' https://region1.google-analytics.com", "object-src 'none'", "base-uri 'none'", "form-action 'self'"].join('; ');
+  cspTag = etag;
+  return csp;
+}
 function serveStatic(q, res) {
   if (q.method != 'GET' && q.method != 'HEAD') { res.writeHead(405); return res.end(); }
   let p;
   try { p = decodeURIComponent(q.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
+  if (p.includes('\0')) { res.writeHead(400); return res.end(); }   /* fs.stat() throws on it */
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(WWW, path.normalize(p));
   if (!f.startsWith(WWW + path.sep) || /[\\/]\./.test(p)) { res.writeHead(404); return res.end(); }
@@ -41,16 +55,25 @@ function serveStatic(q, res) {
     /* always revalidate (stale app files were a problem in the past); the ETag keeps it cheap */
     const etag = `"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
     const h = { ETag: etag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    if (f.endsWith('.html')) try { h['Content-Security-Policy'] = pageCsp(f, etag); } catch (e) { log('page not readable:', e.message); res.writeHead(500); return res.end(); }
     if (q.headers['if-none-match'] == etag) { res.writeHead(304, h); return res.end(); }
     res.writeHead(200, { ...h, 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size });
     if (q.method == 'HEAD') return res.end();
-    fs.createReadStream(f).pipe(res);
+    pipeline(fs.createReadStream(f), res, () => {});
   });
 }
 
 /* ---------- FreshRSS API proxy ---------- */
 const HOP = ['connection', 'keep-alive', 'proxy-connection', 'transfer-encoding', 'upgrade', 'te', 'trailer'];
+/* only the API the app uses: no other FreshRSS page through the reader's address, which may be more exposed than FreshRSS.
+   '..' would leave the folder once FreshRSS's web server resolves it (a label name in the path may contain %2F) */
+function apiPath(url) {
+  let p;
+  try { p = decodeURIComponent(url.split('?')[0]); } catch { return false; }
+  return /^\/api\/greader\.php(\/|$)/.test(p) && !/[\0\\]/.test(p) && !p.split('/').some(x => x == '..' || x == '.');
+}
 function proxy(q, res) {
+  if (!apiPath(q.url)) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
   const h = { ...q.headers };
   HOP.forEach(k => delete h[k]);
   h.host = upstream.host;
@@ -61,10 +84,13 @@ function proxy(q, res) {
     path: upstream.pathname.replace(/\/+$/, '') + q.url, headers: h, timeout: 60_000,
   }, up => {
     const rh = { ...up.headers }; HOP.forEach(k => delete rh[k]);
-    res.writeHead(up.statusCode, rh); up.pipe(res);
+    /* API answers are data: never a page running on the app's address */
+    rh['x-content-type-options'] = 'nosniff'; rh['content-security-policy'] = "default-src 'none'; sandbox";
+    res.writeHead(up.statusCode, rh); pipeline(up, res, () => {});
   });
   r.on('timeout', () => r.destroy(new Error('timeout')));
-  r.on('error', e => { log('proxy error:', e.message); if (!res.headersSent) res.writeHead(502); res.end(); });
+  r.on('error', e => { log('proxy error:', e.message); if (res.headersSent) return res.destroy(); res.writeHead(502); res.end(); });
+  res.on('close', () => r.destroy());   /* the browser gave up */
   q.pipe(r);
 }
 
@@ -135,9 +161,22 @@ function encrypt(keys, text) {
 }
 /* Urgency high: Android delivers it at once, also in Doze (normal priority messages wait for a maintenance window,
    sometimes for hours). Every push shows a notification (unless the app is on screen), as high priority requires */
+/* subscriptions give the address to call: public servers only, not this machine or its network */
+const PRIVATE = new net.BlockList();
+for (const [a, n] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 3]]) PRIVATE.addSubnet(a, n, 'ipv4');
+for (const [a, n] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) PRIVATE.addSubnet(a, n, 'ipv6');
+async function publicHost(url) {
+  const l = await dns.promises.lookup(new URL(url).hostname.replace(/^\[|\]$/g, ''), { all: true });
+  return l.length > 0 && l.every(({ address, family }) => {
+    const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address);
+    if (/^::ffff:/i.test(address) && !v4) return false;
+    return !PRIVATE.check(v4 ? v4[1] : address, v4 || family == 4 ? 'ipv4' : 'ipv6');
+  });
+}
 async function push(sub, msg) {
+  if (!(await publicHost(sub.endpoint))) throw new Error('push address not allowed');
   const r = await fetch(sub.endpoint, {
-    method: 'POST',
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(30_000),
     /* Topic: the push service keeps only the latest message not delivered yet (browser closed, device offline), instead of
      delivering a whole night of pushes at once when the browser starts (dozens of notifications in a burst crashed Vivaldi) */
     headers: { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high', Topic: 'unread', Authorization: vapidAuth(sub.endpoint) },
@@ -199,7 +238,7 @@ function readBody(q) {
   return new Promise((ok, ko) => {
     let d = '';
     q.on('data', c => { d += c; if (d.length > 16384) { ko(new Error('too large')); q.destroy(); } });
-    q.on('end', () => { try { ok(d ? JSON.parse(d) : {}); } catch (e) { ko(e); } });
+    q.on('end', () => { try { const v = d ? JSON.parse(d) : {}; ok(v && typeof v == 'object' ? v : {}); } catch (e) { ko(e); } });
     q.on('error', ko);
   });
 }
@@ -217,6 +256,7 @@ async function pushApi(q, res) {
       if (!sub || typeof sub.endpoint != 'string' || !/^https:\/\//.test(sub.endpoint) || !sub.keys || typeof sub.keys.p256dh != 'string' || typeof sub.keys.auth != 'string' || typeof auth != 'string') return send(400);
       /* only accept subscriptions carrying a valid FreshRSS token */
       if (!(await fresh(auth, 'user-info?output=json')).ok) return send(401);
+      if (!(await publicHost(sub.endpoint).catch(() => false))) return send(400, { error: 'push address not allowed' });
       const old = subs[sub.endpoint];
       if (!old && Object.keys(subs).length >= MAX_SUBS) return send(429);
       const iv = Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, Math.round(+interval) || 10));
@@ -230,10 +270,10 @@ async function pushApi(q, res) {
       save(); if (!old) log('new subscription, every', iv, 'min');
       return send(200);
     }
-    if (p == '/unsubscribe') { if (subs[b.endpoint]) { delete subs[b.endpoint]; save(); log('subscription removed'); } return send(200); }
+    if (p == '/unsubscribe') { if (Object.hasOwn(subs, b.endpoint)) { delete subs[b.endpoint]; save(); log('subscription removed'); } return send(200); }
     if (p == '/seen') { const s = subs[b.endpoint]; if (s && s.max && s.seen != s.max) { s.seen = s.max; save(); } return send(200); }
     send(404);
-  } catch (e) { send(500, { error: e.message }); }
+  } catch (e) { log('request failed:', e.message); if (!res.headersSent) send(500, { error: 'server error' }); }
 }
 
 /* ---------- options backup ----------
@@ -274,14 +314,18 @@ async function syncApi(q, res) {
       return send(200, all[user][m[1]]);
     }
     send(404);
-  } catch (e) { send(500, { error: e.message }); }
+  } catch (e) { log('request failed:', e.message); if (!res.headersSent) send(500, { error: 'server error' }); }
 }
 
 /* ---------- routing ---------- */
-http.createServer((q, res) => {
+const route = (q, res) => {
   if (q.url == '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
   if (q.url.startsWith('/api/')) return proxy(q, res);
   if (q.url.startsWith('/push/')) return pushApi(q, res);
   if (q.url.startsWith('/sync/')) return syncApi(q, res);
   serveStatic(q, res);
+};
+/* an unexpected request must not stop the server */
+http.createServer((q, res) => {
+  try { route(q, res); } catch (e) { log('request failed:', e.message); if (res.headersSent) return res.destroy(); res.writeHead(400); res.end(); }
 }).listen(PORT, () => log(`listening on ${PORT}, FreshRSS at ${UP}, notifications ${NOTIFY ? 'on' : 'off'}`));
