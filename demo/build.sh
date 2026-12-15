@@ -9,7 +9,7 @@ cp -r fonts icon-192.png icon-512.png demo/demo.js "$out/"
 v=$(git describe --tags --match 'v[0-9]*' --abbrev=0 2>/dev/null || true)
 # - demo.js runs before the app's script
 # - no manifest: the demo is not meant to be installed
-# - no usage statistics, so no consent popup either
+# - no usage statistics, so no consent banner either
 # - version badge: last release
 sed -e 's#^<link rel="manifest".*#<script src="demo.js"></script>#' \
     -e 's#<title>Lightning RSS Reader</title>#<title>Lightning RSS Reader demo</title>#' \

@@ -115,13 +115,13 @@ The version badge in the top bar shows which build a device has loaded: `vNN` (b
 
 ## Usage statistics
 
-On first launch, the app asks whether it may send usage statistics to its developer through Google Analytics. **Nothing is sent unless you accept**, the app works the same if you refuse, and the choice can be changed at any time in *Options → Privacy* (per device).
+On first launch, a small banner asks whether the app may send usage statistics to its developer through Google Analytics. **Nothing is sent unless you accept** (using the app without answering counts as a refusal), the app works the same if you refuse, and the choice can be changed at any time in *Options → Privacy* (per device).
 
 - Sent: which features are used (app opened, refresh, views, search popup, navigation panel, article actions, options pages and option changes), the app version, a random number identifying the browser and a session counter. Like any web request, it also exposes your IP address and browser type to Google.
 - Never sent: your FreshRSS account or token, the address of your server, your feeds, categories and labels, the articles you read or act on, your searches.
 - No Google script is loaded and no cookie is set: the app sends each event itself (`track()` in `index.html`).
 
-The full policy is in the app. To remove the statistics and the popup from your own build, set `GA=''` in `index.html`.
+The full policy is in the app. To remove the statistics and the banner from your own build, set `GA=''` in `index.html`.
 
 ## Notes and limitations
 
