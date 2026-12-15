@@ -45,6 +45,7 @@ Gestures give visual feedback (the content follows the finger, progress bar) and
 - *Backup*: export the options to a JSON file and import them on another device or browser. With the Docker container, the options can also be saved on the server in two profiles, desktop and mobile (each device picks its profile), and loaded back on any device signed in with the same FreshRSS user. Notification settings stay on each device.
 - *Privacy*: share usage statistics or not, and the privacy and cookie policy (see [Usage statistics](#usage-statistics)).
 - *Account*: the signed-in user and server, and sign out.
+- *About*: the version, and links to the source code, release notes, issues and license.
 
 ## Requirements
 
