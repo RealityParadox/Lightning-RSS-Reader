@@ -188,6 +188,13 @@ async function push(sub, msg) {
 const fresh = (auth, p, body) => fetch(API + p, { method: body ? 'POST' : 'GET', body, headers: { Authorization: 'GoogleLogin auth=' + auth }, signal: AbortSignal.timeout(30_000) });
 const idNum = x => { try { return BigInt(String(x).includes('/') ? '0x' + String(x).replace(/^.*\//, '') : x); } catch { return 0n; } };
 
+/* notification title per app language (sent by the app when it subscribes): new articles, total unread */
+const TEXTS = {
+  en: (n, u) => `${n} new article${n > 1 ? 's' : ''} · ${u} unread`,
+  fr: (n, u) => `${n} ${n > 1 ? 'nouveaux articles' : 'nouvel article'} · ${u} non lu${u == '1' ? '' : 's'}`,
+};
+const textFor = lang => (Object.hasOwn(TEXTS, lang || '') ? TEXTS[lang] : TEXTS.en);
+
 async function check(endpoint, s) {
   const r = await fresh(s.auth, 'stream/items/ids?output=json&n=1000&s=user/-/state/com.google/reading-list&xt=user/-/state/com.google/read');
   if (r.status == 401 || r.status == 403) { s.bad = true; log('token rejected, waiting for the app to re-subscribe'); return; }
@@ -213,7 +220,7 @@ async function check(endpoint, s) {
   } catch {}
   /* n = new since the app was last opened; the title also gives the total unread, which is what the app will show */
   const n = added.length, u = ids.length >= 1000 ? '1000+' : String(ids.length);
-  const st = await push(s.sub, { title: `${n} new article${n > 1 ? 's' : ''} · ${u} unread`, body: titles.join('\n'), unread: ids.length });
+  const st = await push(s.sub, { title: textFor(s.lang)(n, u), body: titles.join('\n'), unread: ids.length });
   log('push:', n, 'new,', u, 'unread, push service', st);
   if (st == 404 || st == 410) { delete subs[endpoint]; log('subscription expired, removed'); }
   else if (st >= 400) log('push service returned', st);
@@ -252,7 +259,7 @@ async function pushApi(q, res) {
     if (!active) return send(503, { error: 'another instance handles the notifications' });
     const b = await readBody(q);
     if (p == '/subscribe') {
-      const { sub, auth, interval } = b;
+      const { sub, auth, interval, lang } = b;
       if (!sub || typeof sub.endpoint != 'string' || !/^https:\/\//.test(sub.endpoint) || !sub.keys || typeof sub.keys.p256dh != 'string' || typeof sub.keys.auth != 'string' || typeof auth != 'string') return send(400);
       /* only accept subscriptions carrying a valid FreshRSS token */
       if (!(await fresh(auth, 'user-info?output=json')).ok) return send(401);
@@ -264,7 +271,7 @@ async function pushApi(q, res) {
       subs[sub.endpoint] = {
         ...(same ? old : {}),
         sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } },
-        auth, interval: iv, bad: false,
+        auth, interval: iv, lang: Object.hasOwn(TEXTS, String(lang)) ? String(lang) : 'en', bad: false,
         next: same ? Math.min(old.next || 0, Date.now() + iv * 60_000) : Date.now(),
       };
       save(); if (!old) log('new subscription, every', iv, 'min');
