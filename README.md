@@ -5,6 +5,8 @@ It talks to your FreshRSS instance through its Google Reader (GReader) API and i
 
 No build step, no framework, no dependencies: `index.html` holds all the HTML, CSS and JavaScript (plus a tiny `sw.js` service worker for notifications).
 
+**[Try the demo](https://realityparadox.github.io/Lightning-RSS-Reader/)** in your browser, on a phone or a computer: the real app with sample articles, nothing to install.
+
 ## Features
 
 **Reading**

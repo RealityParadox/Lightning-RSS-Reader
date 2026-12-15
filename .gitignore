@@ -4,3 +4,4 @@ deploy.env
 data/
 CLAUDE.local.md
 .claude/settings.local.json
+_site/
