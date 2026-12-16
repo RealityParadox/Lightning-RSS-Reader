@@ -124,6 +124,12 @@ On first launch, a small banner asks whether the app may send usage statistics t
 
 The full policy is in the app. To remove the statistics and the banner from your own build, set `GA=''` in `index.html`.
 
+## How AI was used
+
+The code, the documentation and the French translation were written with Claude (Anthropic), first in claude.ai, then in Claude Code; the commits credit it. The features and design decisions come from the maintainer, who tries each version on a test server before it is released.
+
+Claude also did a security audit of the app and its container: the issues it found are fixed and listed in the [v1.10.3 release notes](https://github.com/RealityParadox/Lightning-RSS-Reader/releases/tag/v1.10.3). There has been no independent human audit. Bug reports are welcome in the [issues](https://github.com/RealityParadox/Lightning-RSS-Reader/issues).
+
 ## Notes and limitations
 
 - Search only covers articles already loaded in the list: the GReader API has no text search.
