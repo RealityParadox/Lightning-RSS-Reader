@@ -249,6 +249,7 @@ function readBody(q) {
     q.on('error', ko);
   });
 }
+const clicks = new Map();   /* endpoint -> time of the last notification tap */
 async function pushApi(q, res) {
   const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj || {})); };
   if (!NOTIFY) return send(404, { error: 'notifications disabled' });
@@ -278,7 +279,22 @@ async function pushApi(q, res) {
       return send(200);
     }
     if (p == '/unsubscribe') { if (Object.hasOwn(subs, b.endpoint)) { delete subs[b.endpoint]; save(); log('subscription removed'); } return send(200); }
-    if (p == '/seen') { const s = subs[b.endpoint]; if (s && s.max && s.seen != s.max) { s.seen = s.max; save(); } return send(200); }
+    /* notification taps, logged to find out when one opens a browser tab instead of the installed app: what sw.js chose,
+       then what the page that came on screen says it is */
+    if (p == '/click') {
+      if (Object.hasOwn(subs, b.endpoint)) {
+        clicks.set(b.endpoint, Date.now());
+        log('tap:', ['app window', 'tab', 'new window'].includes(b.how) ? b.how : '?', 'chosen,', Math.round(+b.windows) || 0, 'open, device', String(b.endpoint).slice(-6));
+      }
+      return send(200);
+    }
+    if (p == '/seen') {
+      if (clicks.has(b.endpoint) && typeof b.app == 'boolean') {
+        if (Date.now() - clicks.get(b.endpoint) < 30_000) log('tap: opened', b.app ? 'the app,' : 'a browser tab,', 'device', String(b.endpoint).slice(-6));
+        clicks.delete(b.endpoint);
+      }
+      const s = subs[b.endpoint]; if (s && s.max && s.seen != s.max) { s.seen = s.max; save(); } return send(200);
+    }
     send(404);
   } catch (e) { log('request failed:', e.message); if (!res.headersSent) send(500, { error: 'server error' }); }
 }
